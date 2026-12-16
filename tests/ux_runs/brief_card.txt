@@ -1,0 +1,40 @@
+Now apply the following rules card to the SAME 10 records, exactly as written, as a careful person would. Ignore your earlier answers. Do not use outside knowledge and do not fix the rules: if a rule is unclear, still pick your best reading and say what was unclear.
+
+You are checking whether a set of written rules is clear. Below is a rules card from a small decision-support tool for removed solar panels, a legend for the records, and 10 records. Apply the card to each record, exactly as written, as a careful person would. Do not use outside knowledge, and do not fix the rules: if a rule is unclear, still pick your best reading and say what was unclear.
+
+For each record give the outcome (one of: "Not suitable for the proposed reuse", "Insufficient evidence", "Potential reuse assessment") and the rule that decided it (R1 to R7). The current year is 2026.
+
+Answer as JSON only: {"answers":[{"id":"C01","outcome":"...","rule":"R?","unclear":""}, ...], "card_problems":["..."]}
+
+=== RULES CARD ===
+The seven rules are checked in this order. The first rule that matches decides the result.
+R1: The installer saw at least one of these defects: broken glass; burn marks or hot spots; junction box or cable damage; backsheet cracks or delamination. → Not suitable for the proposed reuse
+R2: The insulation test failed. → Not suitable for the proposed reuse
+R3: The evidence conflicts or is impossible: two sources give different results, or the measured power is above 105% of nameplate or below zero, or the commissioning year is later than the current year. → Insufficient evidence
+R4: The EL image shows cracks or inactive cells. → Not suitable for the proposed reuse
+R5: The measured power is below 80% of nameplate. → Not suitable for the proposed reuse
+R6: Something was not checked or not done: a visual check left as "not checked", no insulation test, no EL image, or no power measurement. A missing result is never a pass. → Insufficient evidence
+R7: None of the rules above matched. → Potential reuse assessment
+Specialist results (insulation test, EL image, measured power) only count with a qualified specialist's written report. Without one, a recorded failure still counts (a failed insulation test, cracks or inactive cells on the EL image, or measured power from zero up to just below 80%), but every other result counts as not done.
+
+=== RECORD LEGEND ===
+- visual.*: the installer's visual checks. "yes" = the defect was seen, "no" = not seen, "unknown" = not checked.
+- insulation_test: "pass", "fail" or "not_done".
+- el_result (the EL image): "no_significant_cracks", "cracks_or_inactive_cells" or "not_done".
+- iv_power_pct: measured power as % of nameplate; null = not measured.
+- sources_disagree: true = two sources give different results.
+- commissioning_year: the year the panels were first used; null = unknown.
+- panels: the number of panels.
+- All specialist results in these records come with a qualified specialist's written report.
+
+=== RECORDS ===
+C01: {"panels":10,"commissioning_year":2010,"visual":{"broken_glass":"yes","burn_marks":"no","junction_box_or_cable_damage":"no","backsheet_cracks_or_delamination":"no"},"insulation_test":"pass","el_result":"no_significant_cracks","iv_power_pct":90,"sources_disagree":false}
+C02: {"panels":10,"commissioning_year":2027,"visual":{"broken_glass":"yes","burn_marks":"no","junction_box_or_cable_damage":"no","backsheet_cracks_or_delamination":"no"},"insulation_test":"fail","el_result":"cracks_or_inactive_cells","iv_power_pct":50,"sources_disagree":true}
+C03: {"panels":10,"commissioning_year":2027,"visual":{"broken_glass":"no","burn_marks":"no","junction_box_or_cable_damage":"no","backsheet_cracks_or_delamination":"no"},"insulation_test":"fail","el_result":"cracks_or_inactive_cells","iv_power_pct":-1,"sources_disagree":true}
+C04: {"panels":10,"commissioning_year":2010,"visual":{"broken_glass":"unknown","burn_marks":"no","junction_box_or_cable_damage":"no","backsheet_cracks_or_delamination":"no"},"insulation_test":"pass","el_result":"no_significant_cracks","iv_power_pct":90,"sources_disagree":false}
+C05: {"panels":10,"commissioning_year":2010,"visual":{"broken_glass":"no","burn_marks":"no","junction_box_or_cable_damage":"no","backsheet_cracks_or_delamination":"no"},"insulation_test":"pass","el_result":"not_done","iv_power_pct":90,"sources_disagree":false}
+C06: {"panels":10,"commissioning_year":2020,"visual":{"broken_glass":"no","burn_marks":"no","junction_box_or_cable_damage":"no","backsheet_cracks_or_delamination":"no"},"insulation_test":"pass","el_result":"no_significant_cracks","iv_power_pct":105,"sources_disagree":false}
+C07: {"panels":10,"commissioning_year":2020,"visual":{"broken_glass":"no","burn_marks":"no","junction_box_or_cable_damage":"no","backsheet_cracks_or_delamination":"no"},"insulation_test":"pass","el_result":"no_significant_cracks","iv_power_pct":105.01,"sources_disagree":false}
+C08: {"panels":10,"commissioning_year":2027,"visual":{"broken_glass":"no","burn_marks":"no","junction_box_or_cable_damage":"no","backsheet_cracks_or_delamination":"no"},"insulation_test":"pass","el_result":"no_significant_cracks","iv_power_pct":90,"sources_disagree":false}
+C09: {"panels":10,"commissioning_year":2010,"visual":{"broken_glass":"no","burn_marks":"no","junction_box_or_cable_damage":"no","backsheet_cracks_or_delamination":"no"},"insulation_test":"pass","el_result":"no_significant_cracks","iv_power_pct":-0.1,"sources_disagree":false}
+C10: {"panels":10,"commissioning_year":2010,"visual":{"broken_glass":"no","burn_marks":"no","junction_box_or_cable_damage":"no","backsheet_cracks_or_delamination":"no"},"insulation_test":"pass","el_result":"no_significant_cracks","iv_power_pct":90,"sources_disagree":true}

@@ -1,0 +1,71 @@
+{
+ "answers": [
+  {
+   "id": "C01",
+   "outcome": "Not suitable for the proposed reuse",
+   "rule": "R1",
+   "unclear": ""
+  },
+  {
+   "id": "C02",
+   "outcome": "Not suitable for the proposed reuse",
+   "rule": "R1",
+   "unclear": ""
+  },
+  {
+   "id": "C03",
+   "outcome": "Not suitable for the proposed reuse",
+   "rule": "R2",
+   "unclear": ""
+  },
+  {
+   "id": "C04",
+   "outcome": "Insufficient evidence",
+   "rule": "R6",
+   "unclear": ""
+  },
+  {
+   "id": "C05",
+   "outcome": "Insufficient evidence",
+   "rule": "R6",
+   "unclear": ""
+  },
+  {
+   "id": "C06",
+   "outcome": "Potential reuse assessment",
+   "rule": "R7",
+   "unclear": ""
+  },
+  {
+   "id": "C07",
+   "outcome": "Insufficient evidence",
+   "rule": "R3",
+   "unclear": ""
+  },
+  {
+   "id": "C08",
+   "outcome": "Insufficient evidence",
+   "rule": "R3",
+   "unclear": ""
+  },
+  {
+   "id": "C09",
+   "outcome": "Insufficient evidence",
+   "rule": "R3",
+   "unclear": ""
+  },
+  {
+   "id": "C10",
+   "outcome": "Insufficient evidence",
+   "rule": "R3",
+   "unclear": ""
+  }
+ ],
+ "card_problems": [
+  "R3 does not explicitly clarify whether exactly 105% is acceptable; the best reading is that it is acceptable because the rule says above 105%.",
+  "R3 treats negative measured power as insufficient evidence, while R5 treats power below 80% as unsuitable; the first-match order resolves this for negative values.",
+  "The specialist-results paragraph distinguishes results with and without written reports, but the records state that all specialist results have written reports, so this distinction does not affect these cases.",
+  "R6 uses the phrase 'not checked' for visual checks, while the legend uses 'unknown'; interpreting unknown as not checked is necessary to apply R6.",
+  "R7 does not specify a separate minimum evidence threshold beyond the preceding rules, so any record not matching R1 to R6 qualifies."
+ ]
+}

@@ -1,0 +1,543 @@
+{
+  "parseNumbers": [
+    {"id":"P01","text":"1305","expect":{"numbers":[1305],"dates":[],"errors":[]}},
+    {"id":"P02","text":"0 and 007","expect":{"numbers":[0,7],"dates":[],"errors":[]}},
+    {"id":"P03","text":"1,305","expect":{"numbers":[1305],"dates":[],"errors":[]}},
+    {"id":"P04","text":"1,137,152","expect":{"numbers":[1137152],"dates":[],"errors":[]}},
+    {"id":"P05","text":"1.5","expect":{"numbers":[1.5],"dates":[],"errors":[]}},
+    {"id":"P06","text":"1.00","expect":{"numbers":[1],"dates":[],"errors":[]}},
+    {"id":"P07","text":"1,305.5","expect":{"numbers":[1305.5],"dates":[],"errors":[]}},
+    {"id":"P08","text":"1,0","expect":{"numbers":[],"dates":[],"errors":[{"code":"AMBIGUOUS_FORMAT","token":"1,0"}]}},
+    {"id":"P09","text":"1,00","expect":{"numbers":[],"dates":[],"errors":[{"code":"AMBIGUOUS_FORMAT","token":"1,00"}]}},
+    {"id":"P10","text":"12,34","expect":{"numbers":[],"dates":[],"errors":[{"code":"AMBIGUOUS_FORMAT","token":"12,34"}]}},
+    {"id":"P11","text":"1,0000","expect":{"numbers":[],"dates":[],"errors":[{"code":"AMBIGUOUS_FORMAT","token":"1,0000"}]}},
+    {"id":"P12","text":"1305,000","expect":{"numbers":[],"dates":[],"errors":[{"code":"AMBIGUOUS_FORMAT","token":"1305,000"}]}},
+    {"id":"P13","text":"1.305,5","expect":{"numbers":[],"dates":[],"errors":[{"code":"AMBIGUOUS_FORMAT","token":"1.305,5"}]}},
+    {"id":"P14","text":"5.2.5.6","expect":{"numbers":[],"dates":[],"errors":[{"code":"AMBIGUOUS_FORMAT","token":"5.2.5.6"}]}},
+    {"id":"P15","text":"1,305,00","expect":{"numbers":[],"dates":[],"errors":[{"code":"AMBIGUOUS_FORMAT","token":"1,305,00"}]}},
+    {"id":"P16","text":"1, 2","expect":{"numbers":[1,2],"dates":[],"errors":[]}},
+    {"id":"P17","text":"1305.","expect":{"numbers":[1305],"dates":[],"errors":[]}},
+    {"id":"P18","text":"1,305,","expect":{"numbers":[1305],"dates":[],"errors":[]}},
+    {"id":"P19","text":"-5","expect":{"numbers":[-5],"dates":[],"errors":[]}},
+    {"id":"P20","text":"−5","expect":{"numbers":[-5],"dates":[],"errors":[]}},
+    {"id":"P21","text":"–5","expect":{"numbers":[5],"dates":[],"errors":[]}},
+    {"id":"P22","text":"5-6","expect":{"numbers":[5,6],"dates":[],"errors":[]}},
+    {"id":"P23","text":"5−6","expect":{"numbers":[5,6],"dates":[],"errors":[]}},
+    {"id":"P24","text":"5 – 6","expect":{"numbers":[5,6],"dates":[],"errors":[]}},
+    {"id":"P25","text":"(−5) and (-6)","expect":{"numbers":[-5,-6],"dates":[],"errors":[]}},
+    {"id":"P26","text":"A-5","expect":{"numbers":[5],"dates":[],"errors":[]}},
+    {"id":"P27","text":"5-−6","expect":{"numbers":[5,6],"dates":[],"errors":[]}},
+    {"id":"P28","text":"CO2","expect":{"numbers":[2],"dates":[],"errors":[]}},
+    {"id":"P29","text":"R7 and R1 and R3","expect":{"numbers":[],"dates":[],"errors":[]}},
+    {"id":"P30","text":"R7.5 and R1,305","expect":{"numbers":[0.5,305],"dates":[],"errors":[]}},
+    {"id":"P31","text":"2024-06-15","expect":{"numbers":[],"dates":["2024-06-15"],"errors":[]}},
+    {"id":"P32","text":"Dates: 2020-01-01 and 2025-12-31","expect":{"numbers":[],"dates":["2020-01-01","2025-12-31"],"errors":[]}},
+    {"id":"P33","text":"12020-01-01","expect":{"numbers":[12020,1,1],"dates":[],"errors":[]}},
+    {"id":"P34","text":"2020-01-011","expect":{"numbers":[2020,1,11],"dates":[],"errors":[]}},
+    {"id":"P35","text":"2020-1-01","expect":{"numbers":[2020,1,1],"dates":[],"errors":[]}},
+    {"id":"P36","text":"Year 2024, value 1,305.5 t.","expect":{"numbers":[2024,1305.5],"dates":[],"errors":[]}},
+    {"id":"P37","text":"1. 2. 3.","expect":{"numbers":[1,2,3],"dates":[],"errors":[]}},
+    {"id":"P38","text":"1,305. and 1,305,","expect":{"numbers":[1305,1305],"dates":[],"errors":[]}},
+    {"id":"P39","text":"−1,305.5; +2.5","expect":{"numbers":[-1305.5,2.5],"dates":[],"errors":[]}},
+    {"id":"P40","text":"R2 CO2 R4 1,137,152","expect":{"numbers":[2,1137152],"dates":[],"errors":[]}}
+  ],
+  "checkShown": [
+    {"id":"S01","shown":{"text":"1,305 t","value":1305,"digits":0,"unit":"t"},"expect":null},
+    {"id":"S02","shown":{"text":"1.00","value":1,"digits":2},"expect":null},
+    {"id":"S03","shown":{"text":"1.00","value":1,"digits":1},"expect":"SHOWN_PRECISION"},
+    {"id":"S04","shown":{"text":"1.0","value":1,"digits":2},"expect":null},
+    {"id":"S05","shown":{"text":"1.21","value":1.21},"expect":null},
+    {"id":"S06","shown":{"text":"1.22","value":1.21},"expect":"SHOWN_MISMATCH"},
+    {"id":"S07","shown":{"text":"1,0","value":1},"expect":"SHOWN_FORMAT"},
+    {"id":"S08","shown":{"text":"1,00","value":1},"expect":"SHOWN_FORMAT"},
+    {"id":"S09","shown":{"text":"1,305.5 kg","value":1305.5,"digits":1,"unit":"kg"},"expect":null},
+    {"id":"S10","shown":{"text":"≈1,010 t","value":1008,"approxStep":10,"unit":"t"},"expect":null},
+    {"id":"S11","shown":{"text":"≈1,010 t","value":1008,"unit":"t"},"expect":"APPROX_UNDECLARED"},
+    {"id":"S12","shown":{"text":"≈1,020 t","value":1008,"approxStep":10,"unit":"t"},"expect":"SHOWN_MISMATCH"},
+    {"id":"S13","shown":{"text":"0.8×","value":0.8,"digits":1,"unit":"×"},"expect":null},
+    {"id":"S14","shown":{"text":"80%","value":80,"digits":0,"unit":"%"},"expect":null},
+    {"id":"S15","shown":{"text":"80 %","value":80,"digits":0,"unit":"%"},"expect":null},
+    {"id":"S16","shown":{"text":"80 kg","value":80,"digits":0,"unit":"t"},"expect":"UNIT_MISMATCH"},
+    {"id":"S17","shown":{"text":"80kg","value":80,"digits":0,"unit":"kg"},"expect":null},
+    {"id":"S18","shown":{"text":"80 kg","value":80,"digits":0},"expect":null},
+    {"id":"S19","shown":{"text":"80 kg 2","value":80,"digits":0},"expect":"SHOWN_FORMAT"},
+    {"id":"S20","shown":{"text":"1,305.","value":1305,"digits":0},"expect":null},
+    {"id":"S21","shown":{"text":"≈1,000","value":1004,"approxStep":10,"digits":0},"expect":null},
+    {"id":"S22","shown":{"text":"1.00","value":1},"expect":"SHOWN_PRECISION"},
+    {"id":"S23","shown":{"text":"1.000","value":1,"digits":2},"expect":"SHOWN_PRECISION"},
+    {"id":"S24","shown":{"text":"1.0","value":1.04,"digits":1},"expect":null},
+    {"id":"S25","shown":{"text":"1.1","value":1.04,"digits":1},"expect":"SHOWN_MISMATCH"}
+  ],
+  "checkPieces": [
+    {
+      "id":"C01",
+      "data":{"facts":{},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"plain","text":"The total is 1,305 t."}],
+      "expect":{"ok":false,"failures":[{"code":"UNTYPED","i":0}]}
+    },
+    {
+      "id":"C02",
+      "data":{"facts":{},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"plain","text":"The value is 1,0."}],
+      "expect":{"ok":false,"failures":[{"code":"UNTYPED","i":0}]}
+    },
+    {
+      "id":"C03",
+      "data":{"facts":{},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"plain","text":"Updated on 2024-06-15."}],
+      "expect":{"ok":false,"failures":[{"code":"UNTYPED","i":0}]}
+    },
+    {
+      "id":"C04",
+      "data":{"facts":{},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"plain","text":"No numeric values here."}],
+      "expect":{"ok":true,"failures":[]}
+    },
+    {
+      "id":"C05",
+      "data":{"facts":{},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"fact","id":"missing","cls":"observed","text":"10","unit_shown":false}],
+      "expect":{"ok":false,"failures":[{"code":"FACT_UNKNOWN","i":0}]}
+    },
+    {
+      "id":"C06",
+      "data":{"facts":{"F1":{"value":10,"unit":"t","type":"observed","geography":"Belgium","period":"2024","source":"SRC_A","transformation":"none","limitation":"estimate"}},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"fact","id":"F1","cls":"observed","text":"10","unit_shown":false}],
+      "expect":{"ok":true,"failures":[]}
+    },
+    {
+      "id":"C07",
+      "data":{"facts":{"F1":{"value":10,"unit":"t","type":"observed","geography":"Belgium","period":"2024","source":"SRC_A","transformation":"none","limitation":""}},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"fact","id":"F1","cls":"observed","text":"10","unit_shown":false}],
+      "expect":{"ok":false,"failures":[{"code":"FACT_FIELD","i":0}]}
+    },
+    {
+      "id":"C08",
+      "data":{"facts":{"F1":{"value":10,"unit":"t","type":"unknown","geography":"Belgium","period":"2024","source":"SRC_A","transformation":"none","limitation":"estimate"}},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"fact","id":"F1","cls":"unknown","text":"10","unit_shown":false}],
+      "expect":{"ok":false,"failures":[{"code":"FACT_TYPE","i":0}]}
+    },
+    {
+      "id":"C09",
+      "data":{"facts":{"F1":{"value":10,"unit":"t","type":"observed","geography":"Belgium","period":"2024","source":"SRC_A","transformation":"none","limitation":"estimate"}},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"fact","id":"F1","cls":"calculated","text":"10","unit_shown":false}],
+      "expect":{"ok":false,"failures":[{"code":"FACT_CLASS","i":0}]}
+    },
+    {
+      "id":"C10",
+      "data":{"facts":{"F1":{"value":10,"unit":"t","type":"observed","geography":"Belgium","period":"2024","source":"SRC_A","transformation":"none","limitation":"estimate"}},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"fact","id":"F1","cls":"observed","text":"11","unit_shown":false}],
+      "expect":{"ok":false,"failures":[{"code":"SHOWN_MISMATCH","i":0}]}
+    },
+    {
+      "id":"C11",
+      "data":{"facts":{"F1":{"value":10,"unit":"t","type":"observed","geography":"Belgium","period":"2024","source":"SRC_A","transformation":"none","limitation":"estimate"}},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"fact","id":"F1","cls":"observed","text":"10 kg","unit_shown":true}],
+      "expect":{"ok":false,"failures":[{"code":"UNIT_MISMATCH","i":0}]}
+    },
+    {
+      "id":"C12",
+      "data":{"facts":{},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"calc","key":"total","cls":"other","text":"10","value":10,"from":"count","unit":"t"}],
+      "expect":{"ok":false,"failures":[{"code":"CALC_CLASS","i":0}]}
+    },
+    {
+      "id":"C13",
+      "data":{"facts":{},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"calc","key":"total","cls":"calculated","text":"10","value":"10","from":"count","unit":"t"}],
+      "expect":{"ok":false,"failures":[{"code":"CALC_NO_VALUE","i":0}]}
+    },
+    {
+      "id":"C14",
+      "data":{"facts":{},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"calc","key":"total","cls":"calculated","text":"10","value":10,"unit":"t"}],
+      "expect":{"ok":false,"failures":[{"code":"CALC_NO_SOURCE","i":0}]}
+    },
+    {
+      "id":"C15",
+      "data":{"facts":{},"samples":[],"results":{"output":{"total":"ten"}},"citeTexts":[]},
+      "pieces":[{"kind":"calc","key":"total","cls":"calculated","text":"10","value":10,"from":"res:/output/total","unit":"t"}],
+      "expect":{"ok":false,"failures":[{"code":"CALC_SOURCE_BAD","i":0}]}
+    },
+    {
+      "id":"C16",
+      "data":{"facts":{},"samples":[],"results":{"output":{"total":12}},"citeTexts":[]},
+      "pieces":[{"kind":"calc","key":"total","cls":"calculated","text":"10","value":10,"from":"res:/output/total","unit":"t"}],
+      "expect":{"ok":false,"failures":[{"code":"CALC_SOURCE_MISMATCH","i":0}]}
+    },
+    {
+      "id":"C17",
+      "data":{"facts":{},"samples":[],"results":{"output":{"total":10}},"citeTexts":[]},
+      "pieces":[{"kind":"calc","key":"total","cls":"calculated","text":"10","value":10,"from":"res:/output/total","unit":"t"}],
+      "expect":{"ok":true,"failures":[]}
+    },
+    {
+      "id":"C18",
+      "data":{"facts":{},"samples":[],"results":{"output":{"total":10},"input":{"ratio":2}},"citeTexts":[]},
+      "pieces":[{"kind":"calc","key":"ratio","cls":"calculated","text":"5","value":5,"from":"ratio:res:/output/total|fact:F1","unit":"t"}],
+      "expect":{"ok":false,"failures":[{"code":"CALC_SOURCE_BAD","i":0}]}
+    },
+    {
+      "id":"C19",
+      "data":{"facts":{"F1":{"value":2}},"samples":[],"results":{"output":{"total":10}},"citeTexts":[]},
+      "pieces":[{"kind":"calc","key":"ratio","cls":"calculated","text":"5","value":5,"from":"ratio:res:/output/total|fact:F1","unit":"t"}],
+      "expect":{"ok":true,"failures":[]}
+    },
+    {
+      "id":"C20",
+      "data":{"facts":{},"samples":[{"id":"S3","record":{"panels":12}}],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"sample","id":"S3.panels","cls":"illustrative","text":"12"}],
+      "expect":{"ok":true,"failures":[]}
+    },
+    {
+      "id":"C21",
+      "data":{"facts":{},"samples":[{"id":"S3","record":{"panels":12}}],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"sample","id":"S3.panels","cls":"observed","text":"12"}],
+      "expect":{"ok":false,"failures":[{"code":"SAMPLE_TYPE","i":0}]}
+    },
+    {
+      "id":"C22",
+      "data":{"facts":{},"samples":[{"id":"S3","record":{"panels":12}}],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"sample","id":"S3.panels","cls":"illustrative","text":"13"}],
+      "expect":{"ok":false,"failures":[{"code":"SAMPLE_MISMATCH","i":0}]}
+    },
+    {
+      "id":"C23",
+      "data":{"facts":{},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"sample","id":"S9.panels","cls":"illustrative","text":"12"}],
+      "expect":{"ok":false,"failures":[{"code":"SAMPLE_UNKNOWN","i":0}]}
+    },
+    {
+      "id":"C24",
+      "data":{"facts":{},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"sample_box","type":"observed"}],
+      "expect":{"ok":false,"failures":[{"code":"SAMPLE_TYPE","i":0}]}
+    },
+    {
+      "id":"C25",
+      "data":{"facts":{},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"sample_box","type":"illustrative"}],
+      "expect":{"ok":true,"failures":[]}
+    },
+    {
+      "id":"C26",
+      "data":{"facts":{},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"rule","text":"Route 1","nums":[1,2]}],
+      "expect":{"ok":true,"failures":[]}
+    },
+    {
+      "id":"C27",
+      "data":{"facts":{},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"rule","text":"Route 1","nums":null}],
+      "expect":{"ok":false,"failures":[{"code":"RULE_NO_LIST","i":0}]}
+    },
+    {
+      "id":"C28",
+      "data":{"facts":{},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"rule","text":"Value 1,0","nums":[1,0]}],
+      "expect":{"ok":false,"failures":[{"code":"AMBIGUOUS_FORMAT","i":0}]}
+    },
+    {
+      "id":"C29",
+      "data":{"facts":{},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"rule","text":"Route 3","nums":[1,2]}],
+      "expect":{"ok":false,"failures":[{"code":"RULE_NUMBER","i":0}]}
+    },
+    {
+      "id":"C30",
+      "data":{"facts":{},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"axis","axis":"x","text":"2024"}],
+      "expect":{"ok":true,"failures":[]}
+    },
+    {
+      "id":"C31",
+      "data":{"facts":{},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"axis","axis":"x","text":"2051"}],
+      "expect":{"ok":false,"failures":[{"code":"AXIS_BAD","i":0}]}
+    },
+    {
+      "id":"C32",
+      "data":{"facts":{},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"axis","axis":"x","text":"2024.5"}],
+      "expect":{"ok":false,"failures":[{"code":"AXIS_BAD","i":0}]}
+    },
+    {
+      "id":"C33",
+      "data":{"facts":{},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"axis","axis":"y","text":"1,305.5"}],
+      "expect":{"ok":true,"failures":[]}
+    },
+    {
+      "id":"C34",
+      "data":{"facts":{},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"axis","axis":"y","text":"-1"}],
+      "expect":{"ok":false,"failures":[{"code":"AXIS_BAD","i":0}]}
+    },
+    {
+      "id":"C35",
+      "data":{"facts":{},"samples":[],"results":{"input":{"snapshot_date":"2024-06-15","dataset_modified":"2024-06-20T12:00:00Z"}},"citeTexts":[]},
+      "pieces":[{"kind":"axis","axis":"label","text":"2024-06-15"}],
+      "expect":{"ok":true,"failures":[]}
+    },
+    {
+      "id":"C36",
+      "data":{"facts":{},"samples":[],"results":{"input":{"snapshot_date":"2024-06-15","dataset_modified":"2024-06-20T12:00:00Z"}},"citeTexts":[]},
+      "pieces":[{"kind":"axis","axis":"label","text":"2024-06-20"}],
+      "expect":{"ok":true,"failures":[]}
+    },
+    {
+      "id":"C37",
+      "data":{"facts":{},"samples":[],"results":{"input":{"snapshot_date":"2024-06-15","dataset_modified":"2024-06-20T12:00:00Z"}},"citeTexts":[]},
+      "pieces":[{"kind":"axis","axis":"label","text":"2024-06-21"}],
+      "expect":{"ok":false,"failures":[{"code":"AXIS_BAD","i":0}]}
+    },
+    {
+      "id":"C38",
+      "data":{"facts":{},"samples":[],"results":{},"citeTexts":["SRC_A","SRC_B"]},
+      "pieces":[{"kind":"cite","key":"source-list","text":"Source: SRC_A"}],
+      "expect":{"ok":true,"failures":[]}
+    },
+    {
+      "id":"C39",
+      "data":{"facts":{},"samples":[],"results":{},"citeTexts":["SRC_A","SRC_B"]},
+      "pieces":[{"kind":"cite","key":"source-list","text":"Sources: SRC_A · SRC_B"}],
+      "expect":{"ok":true,"failures":[]}
+    },
+    {
+      "id":"C40",
+      "data":{"facts":{},"samples":[],"results":{},"citeTexts":["SRC_A"]},
+      "pieces":[{"kind":"cite","key":"source-list","text":"Source: SRC_UNKNOWN"}],
+      "expect":{"ok":false,"failures":[{"code":"CITE_UNKNOWN","i":0}]}
+    },
+    {
+      "id":"C41",
+      "data":{"facts":{},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"cite","key":"user-reference","text":"My own reference"}],
+      "expect":{"ok":true,"failures":[]}
+    },
+    {
+      "id":"C42",
+      "data":{"facts":{"F1":{"value":10,"unit":"t","type":"observed","geography":"Belgium","period":"2024","source":"SRC_A","transformation":"none","limitation":"estimate"}},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"attr","name":"title","owner":"fact:F1","text":"observed · Belgium, 2024 · SRC_A · estimate"}],
+      "expect":{"ok":true,"failures":[]}
+    },
+    {
+      "id":"C43",
+      "data":{"facts":{"F1":{"value":10,"unit":"t","type":"observed","geography":"Belgium","period":"2024","source":"SRC_A","transformation":"none","limitation":"estimate"}},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"attr","name":"title","owner":"fact:F1","text":"observed · Belgium, 2024 · SRC_A"}],
+      "expect":{"ok":false,"failures":[{"code":"ATTR_MISMATCH","i":0}]}
+    },
+    {
+      "id":"C44",
+      "data":{"facts":{},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"attr","name":"aria-label","owner":"chart","text":"Installed capacity in 2024"}],
+      "expect":{"ok":true,"failures":[]}
+    },
+    {
+      "id":"C45",
+      "data":{"facts":{},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"attr","name":"title","owner":"chart","text":"Installed capacity in 2051"}],
+      "expect":{"ok":false,"failures":[{"code":"UNTYPED_ATTR","i":0}]}
+    },
+    {
+      "id":"C46",
+      "data":{"facts":{},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"attr","name":"alt","owner":"chart","text":"Value 1,0"}],
+      "expect":{"ok":false,"failures":[{"code":"UNTYPED_ATTR","i":0}]}
+    },
+    {
+      "id":"C47",
+      "data":{"facts":{},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"unknown","text":"Nothing"}],
+      "expect":{"ok":false,"failures":[{"code":"PIECE_UNKNOWN","i":0}]}
+    },
+    {
+      "id":"C48",
+      "data":{"facts":{},"samples":[],"results":{},"citeTexts":["SRC_A"]},
+      "pieces":[{"kind":"cite","key":"sources","text":"Data: SRC_A"},{"kind":"plain","text":"Text without numbers"}],
+      "expect":{"ok":true,"failures":[]}
+    },
+    {
+      "id":"C49",
+      "data":{"facts":{},"samples":[],"results":{},"citeTexts":["SRC_A"]},
+      "pieces":[{"kind":"rule","text":"1,0","nums":[1]},{"kind":"plain","text":"Value 2"}],
+      "expect":{"ok":false,"failures":[{"code":"AMBIGUOUS_FORMAT","i":0},{"code":"UNTYPED","i":1}]}
+    },
+    {
+      "id":"C50",
+      "data":{"facts":{},"samples":[],"results":{"input":{"snapshot_date":"2024-06-15","dataset_modified":"2024-06-20T12:00:00Z"}},"citeTexts":[]},
+      "pieces":[{"kind":"axis","axis":"label","text":"2024"},{"kind":"axis","axis":"label","text":"2024-06-15"},{"kind":"axis","axis":"label","text":"2024-06-21"}],
+      "expect":{"ok":false,"failures":[{"code":"AXIS_BAD","i":2}]}
+    },
+    {
+      "id":"C51",
+      "data":{"facts":{"F1":{"value":1,"unit":"t","type":"observed","geography":"Belgium","period":"2024","source":"SRC_A","transformation":"none","limitation":"estimate","digits":0}},"samples":[],"results":{},"citeTexts":[]},
+      "pieces":[{"kind":"fact","id":"F1","cls":"observed","text":"1.00","unit_shown":false}],
+      "expect":{"ok":false,"failures":[{"code":"SHOWN_PRECISION","i":0}]}
+    },
+    {
+      "id":"C52",
+      "data":{"facts":{},"samples":[],"results":{"a":{"b":10}},"citeTexts":[]},
+      "pieces":[{"kind":"calc","key":"x","cls":"calculated","text":"10","value":10,"from":"res:/a/b","unit":"t"},{"kind":"calc","key":"y","cls":"observed","text":"10","value":10,"from":"res:/a/missing","unit":"t"}],
+      "expect":{"ok":false,"failures":[{"code":"CALC_SOURCE_BAD","i":1}]}
+    }
+  ],
+  "ambiguities": [
+    {
+      "id":"A01",
+      "where":"12.1 Rule 1",
+      "question":"Does removing whole-word R1–R7 require case-sensitive matching?",
+      "chosen":"Treat the rule names as the exact uppercase strings R1 through R7."
+    },
+    {
+      "id":"A02",
+      "where":"12.1 Rule 2",
+      "question":"Does a date with invalid calendar values, such as 2024-99-99, count as a date?",
+      "chosen":"The stated token pattern is syntactic, so accept any matching YYYY-MM-DD string without calendar validation."
+    },
+    {
+      "id":"A03",
+      "where":"12.1 Rule 2",
+      "question":"What happens when a date is adjacent to a letter?",
+      "chosen":"Only adjacency to other digits is prohibited; a date adjacent to letters remains a date."
+    },
+    {
+      "id":"A04",
+      "where":"12.1 Rule 3",
+      "question":"How are adjacent numeric runs separated by letters handled?",
+      "chosen":"Each maximal digit/comma/dot run is parsed independently, even when embedded in a word."
+    },
+    {
+      "id":"A05",
+      "where":"12.1 Rule 5",
+      "question":"Does a sign after an opening quote or punctuation count as a minus?",
+      "chosen":"Yes, if the immediately preceding character is neither a digit nor a letter."
+    },
+    {
+      "id":"A06",
+      "where":"12.2 Check 1",
+      "question":"Does the optional leading approximation symbol permit whitespace between it and the number?",
+      "chosen":"No. Only a text beginning immediately with ≈ is approximate."
+    },
+    {
+      "id":"A07",
+      "where":"12.2 Check 1",
+      "question":"How is the number separated from its unit when checking shown text?",
+      "chosen":"Use the single parsed number and treat the remaining text as its suffix."
+    },
+    {
+      "id":"A08",
+      "where":"12.2 Check 2",
+      "question":"Does approximate display precision also use the digits property?",
+      "chosen":"No. The approximate branch checks the rounded value using approxStep and does not apply the non-approximate precision check."
+    },
+    {
+      "id":"A09",
+      "where":"12.2 Check 3",
+      "question":"Does a value such as 1.0 have one declared decimal place?",
+      "chosen":"No. Plain JavaScript String(1.0) produces 1, so the default precision is zero."
+    },
+    {
+      "id":"A10",
+      "where":"12.2 Check 4",
+      "question":"If unit is undefined, can arbitrary nonnumeric suffix text follow the number?",
+      "chosen":"Yes, provided the suffix contains no digit."
+    },
+    {
+      "id":"A11",
+      "where":"12.3 fact",
+      "question":"Does a missing digits field count as a missing required fact field?",
+      "chosen":"No. The eight explicitly listed required fields do not include digits."
+    },
+    {
+      "id":"A12",
+      "where":"12.3 fact",
+      "question":"Does unit_shown mean that the registry unit must appear after the number?",
+      "chosen":"Yes. When true, checkShown receives the fact unit; when false, unit is undefined."
+    },
+    {
+      "id":"A13",
+      "where":"12.3 calc",
+      "question":"The calc shape omits digits, but the precision rule mentions digits given on the piece. Can digits be supplied?",
+      "chosen":"Treat digits as an optional additional calc property and pass it to checkShown."
+    },
+    {
+      "id":"A14",
+      "where":"12.3 calc",
+      "question":"Does a missing from property differ from an invalid or unresolved source?",
+      "chosen":"A missing or undefined from produces CALC_NO_SOURCE; a supplied but invalid or unresolved source produces CALC_SOURCE_BAD."
+    },
+    {
+      "id":"A15",
+      "where":"12.3 calc",
+      "question":"How is relative difference calculated when the source value is zero?",
+      "chosen":"Use absolute difference for a zero source value; any nonzero difference fails the 1e-9 tolerance."
+    },
+    {
+      "id":"A16",
+      "where":"12.3 sample",
+      "question":"What does field mean when an id such as S3.panels is supplied?",
+      "chosen":"Split at the first dot; the first segment identifies the sample and the remaining segment identifies the record field."
+    },
+    {
+      "id":"A17",
+      "where":"12.3 sample",
+      "question":"Does trimming apply to the expected record value as well as the displayed text?",
+      "chosen":"Trim the displayed text only, then compare it with String(record[field]) exactly."
+    },
+    {
+      "id":"A18",
+      "where":"12.3 rule",
+      "question":"Are repeated appearances of the same invalid number reported repeatedly?",
+      "chosen":"Report at most one failure per code per piece, as explicitly specified."
+    },
+    {
+      "id":"A19",
+      "where":"12.3 rule",
+      "question":"Does a rule number match require strict numeric equality or string equality?",
+      "chosen":"Use numeric equality because parseNumbers returns JavaScript numbers."
+    },
+    {
+      "id":"A20",
+      "where":"12.3 axis label",
+      "question":"Can a label contain surrounding whitespace?",
+      "chosen":"No. The label must match the specified exact year or date string."
+    },
+    {
+      "id":"A21",
+      "where":"12.3 cite",
+      "question":"Are leading or trailing spaces removed from individual citation parts?",
+      "chosen":"No. Only the specified leading label is removed; each split part must match exactly."
+    },
+    {
+      "id":"A22",
+      "where":"12.3 attr",
+      "question":"Are dates allowed in ordinary attributes as well as fact-owned attributes?",
+      "chosen":"Yes, but only dates allowed by the same snapshot_date or dataset_modified rule used by axis labels."
+    },
+    {
+      "id":"A23",
+      "where":"12.3 attr",
+      "question":"Can an ordinary attribute contain a decimal number between 1980 and 2050?",
+      "chosen":"No. Every parsed number must be a year in the inclusive range 1980–2050; decimal values are not integer years."
+    },
+    {
+      "id":"A24",
+      "where":"12.3 fact",
+      "question":"If a fact has several invalid properties, are all failures returned?",
+      "chosen":"Only the first applicable failure is returned for that fact, following the listed check order."
+    },
+    {
+      "id":"A25",
+      "where":"12.3 calc",
+      "question":"If a calc has several invalid properties, are all failures returned?",
+      "chosen":"Only the first applicable failure is returned for that calc, following the listed check order."
+    },
+    {
+      "id":"A26",
+      "where":"12.5",
+      "question":"What exact formatting is used for the credits line containing the dataset date?",
+      "chosen":"The credits string is included exactly as constructed by the application; the checker must not invent or normalize it."
+    }
+  ]
+}

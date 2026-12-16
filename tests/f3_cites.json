@@ -1,0 +1,15 @@
+{
+ "what": "The reviewed source strings people may see (SPEC 12.5), kept on the TEST side (reviewer 3, findings 5 + N1: the page used to build this list itself, so its credits line approved itself). Pinned by tests/f3_pins.test.mjs; tests/f3_pins.test.mjs also checks that triage.js SOURCE_TEXTS equals sources here. {dataset_date} is filled from results.json.",
+ "sources": [
+  "IEA-PVPS Task 13 (2026): triage tests for second-life modules = visual inspection, I-V curve, electroluminescence (EL), insulation",
+  "Sirris, 4 Sep 2026 (Recma): around 10% of incoming panels kept at least 80% of their original performance; 80% is a performance figure, not a safety threshold",
+  "PV CYCLE Belgium website (opened 14 Dec 2026): collection points for 'minder dan 40' panels; free pickup for 'meer dan 40' (pickup page) or 'vanaf 40' (FAQ)",
+  "PV CYCLE Belgium FAQ (opened 14 Dec 2026)",
+  "VLAREMA art. 5.2.5.6, 5.2.5.7 and 5.2.5.10 and the ministerial decree of 23 June 2017 (M.B. hergebruik AEEA), Annex 2: EMIS Navigator, version of 15 Dec 2026 (opened 15 Dec 2026)",
+  "vlaanderen.be, AREI-keuring van uw zonnepanelen (opened 15 Dec 2026): the inspection must happen before the panels are put into use"
+ ],
+ "other": [
+  "IRENA and IEA-PVPS 2016"
+ ],
+ "credits": "Fluvius open data (updated {dataset_date}); PV CYCLE Belgium annual report 2024; IRENA and IEA-PVPS (2016); IEA-PVPS Task 13 (2026); Sirris (2026)."
+}

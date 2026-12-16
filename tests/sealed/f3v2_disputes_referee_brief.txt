@@ -1,0 +1,22 @@
+You are an independent referee. Two people wrote expected answers for the same test cases of a small number checker. Decide, for each case, which answer follows the SPEC TEXT BELOW (not what you would prefer). If the spec text truly does not decide it, say "UNCLEAR" and why. Answer as a table: case | correct answer (X, Y or UNCLEAR) | the spec sentence that decides it. Be brief.
+
+SPEC (excerpts):
+12.1 parseNumbers(text) -> {numbers, dates, errors}
+1. Rule names are not numbers: the whole words R1 ... R7 are removed first.
+3. Number tokens: a token is a maximal run that starts and ends with a digit and contains only digits, "," and ".". A comma or dot that is not followed by a digit is punctuation, not part of the token ("1, 2" = 1 and 2; "1305." = 1305; "1,305," = 1305).
+5. Sign: "-" (U+002D) or "−" (U+2212) directly before a token is a minus sign only if the character before it is not a digit or a letter (start of text, space, "(", etc.). Otherwise it is a hyphen/range dash and the token is positive. "–" (en dash) is never a minus.
+7. Each valid token becomes Number(token without commas), with its sign.
+12.2 checkShown({text, value, digits, approxStep, unit}) -> null (fine) or an error code. ... 4. If unit is given: the text after the number must be exactly " " + unit or unit (no space, for % and ×), else UNIT_MISMATCH. If unit is undefined, any text after the number is allowed only if it contains no digit.
+12.3 checkPieces: a "calc" piece {key, cls, text, value, from, approxStep, unit}: ... Then checkShown({text, value, digits: undefined, approxStep, unit}).
+
+CASES:
+K1. parseNumbers("5-−6")  (a hyphen-minus followed by U+2212 minus, then 6)
+   X: numbers [5, -6]     Y: numbers [5, 6]
+K2. parseNumbers("R7.5 and R1,305")
+   X: numbers [0.5, 305]  Y: numbers [5, 305]
+K3. calc piece {cls:"calculated", text:"10", value:10, from:"res:/output/total", unit:"t"} where results.output.total = 10
+   X: ok (no failure)     Y: UNIT_MISMATCH
+K4. calc piece {cls:"calculated", text:"5", value:5, from:"ratio:res:/output/total|fact:F1", unit:"t"} where total = 10 and fact F1 value = 2
+   X: UNIT_MISMATCH       Y: ok (no failure)
+K5. calc piece {cls:"calculated", text:"10", value:10, from:"res:/a/b", unit:"t"} where results.a.b = 10
+   X: ok (no failure)     Y: UNIT_MISMATCH

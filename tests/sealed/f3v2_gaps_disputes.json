@@ -1,0 +1,264 @@
+{
+ "what": "Cases where site/f3.js differs from ChatGPT's sealed key for §12.9 (chatgpt_sealed_f3v2_gaps_v1.json). DeepSeek (new chat, 16 Dec 2026) judged them BLIND (X/Y shuffled, authors hidden) against the spec text: all 13 for the spec. The sealed key is never edited.",
+ "brief_sha256": "94d607cbddea82e5173fb5d74a7e78c56592844e98563f1238ccc3e0eb479c9f",
+ "verdict_text": "K20 X, K21 Y, K22 X, K23 Y, K24 X, K25 Y, K26 X, K27 Y, K28 X, K29 Y, K30 X ('any of the 8 fields … missing or \"\" -> FACT_FIELD'; first failure only, before unit checks); K07 X, K12 Y (line checks pass; then unknown fact -> CHART_POINT_MISMATCH). In each case the letter named = the spec reading.",
+ "note": "Because all 11 unit-word cases end at FACT_FIELD, the unit-word check had no outside test: a supplementary seal (chatgpt_sealed_f3v2_gaps_v2.json) was asked for.",
+ "cases": [
+  {
+   "case": "K20",
+   "sealed": {
+    "ok": false,
+    "failures": [
+     {
+      "code": "UNIT_MISMATCH",
+      "i": 0
+     }
+    ]
+   },
+   "decided": {
+    "ok": false,
+    "failures": [
+     {
+      "code": "FACT_FIELD",
+      "i": 0
+     }
+    ]
+   },
+   "basis": "referee: FACT_FIELD comes first (the case's fact lacks the 8 required fields)"
+  },
+  {
+   "case": "K21",
+   "sealed": {
+    "ok": false,
+    "failures": [
+     {
+      "code": "UNIT_MISMATCH",
+      "i": 0
+     }
+    ]
+   },
+   "decided": {
+    "ok": false,
+    "failures": [
+     {
+      "code": "FACT_FIELD",
+      "i": 0
+     }
+    ]
+   },
+   "basis": "referee: FACT_FIELD comes first (the case's fact lacks the 8 required fields)"
+  },
+  {
+   "case": "K22",
+   "sealed": {
+    "ok": false,
+    "failures": [
+     {
+      "code": "UNIT_MISMATCH",
+      "i": 0
+     }
+    ]
+   },
+   "decided": {
+    "ok": false,
+    "failures": [
+     {
+      "code": "FACT_FIELD",
+      "i": 0
+     }
+    ]
+   },
+   "basis": "referee: FACT_FIELD comes first (the case's fact lacks the 8 required fields)"
+  },
+  {
+   "case": "K23",
+   "sealed": {
+    "ok": true,
+    "failures": []
+   },
+   "decided": {
+    "ok": false,
+    "failures": [
+     {
+      "code": "FACT_FIELD",
+      "i": 0
+     }
+    ]
+   },
+   "basis": "referee: FACT_FIELD comes first (the case's fact lacks the 8 required fields)"
+  },
+  {
+   "case": "K24",
+   "sealed": {
+    "ok": true,
+    "failures": []
+   },
+   "decided": {
+    "ok": false,
+    "failures": [
+     {
+      "code": "FACT_FIELD",
+      "i": 0
+     }
+    ]
+   },
+   "basis": "referee: FACT_FIELD comes first (the case's fact lacks the 8 required fields)"
+  },
+  {
+   "case": "K25",
+   "sealed": {
+    "ok": true,
+    "failures": []
+   },
+   "decided": {
+    "ok": false,
+    "failures": [
+     {
+      "code": "FACT_FIELD",
+      "i": 0
+     }
+    ]
+   },
+   "basis": "referee: FACT_FIELD comes first (the case's fact lacks the 8 required fields)"
+  },
+  {
+   "case": "K26",
+   "sealed": {
+    "ok": true,
+    "failures": []
+   },
+   "decided": {
+    "ok": false,
+    "failures": [
+     {
+      "code": "FACT_FIELD",
+      "i": 0
+     }
+    ]
+   },
+   "basis": "referee: FACT_FIELD comes first (the case's fact lacks the 8 required fields)"
+  },
+  {
+   "case": "K27",
+   "sealed": {
+    "ok": false,
+    "failures": [
+     {
+      "code": "UNIT_MISMATCH",
+      "i": 0
+     }
+    ]
+   },
+   "decided": {
+    "ok": false,
+    "failures": [
+     {
+      "code": "FACT_FIELD",
+      "i": 0
+     }
+    ]
+   },
+   "basis": "referee: FACT_FIELD comes first (the case's fact lacks the 8 required fields)"
+  },
+  {
+   "case": "K28",
+   "sealed": {
+    "ok": true,
+    "failures": []
+   },
+   "decided": {
+    "ok": false,
+    "failures": [
+     {
+      "code": "FACT_FIELD",
+      "i": 0
+     }
+    ]
+   },
+   "basis": "referee: FACT_FIELD comes first (the case's fact lacks the 8 required fields)"
+  },
+  {
+   "case": "K29",
+   "sealed": {
+    "ok": false,
+    "failures": [
+     {
+      "code": "UNIT_MISMATCH",
+      "i": 0
+     }
+    ]
+   },
+   "decided": {
+    "ok": false,
+    "failures": [
+     {
+      "code": "FACT_FIELD",
+      "i": 0
+     }
+    ]
+   },
+   "basis": "referee: FACT_FIELD comes first (the case's fact lacks the 8 required fields)"
+  },
+  {
+   "case": "K30",
+   "sealed": {
+    "ok": true,
+    "failures": []
+   },
+   "decided": {
+    "ok": false,
+    "failures": [
+     {
+      "code": "FACT_FIELD",
+      "i": 0
+     }
+    ]
+   },
+   "basis": "referee: FACT_FIELD comes first (the case's fact lacks the 8 required fields)"
+  },
+  {
+   "case": "K07",
+   "sealed": {
+    "ok": false,
+    "failures": [
+     {
+      "code": "CHART_LINE_MISMATCH",
+      "i": 0
+     }
+    ]
+   },
+   "decided": {
+    "ok": false,
+    "failures": [
+     {
+      "code": "CHART_POINT_MISMATCH",
+      "i": 0
+     }
+    ]
+   },
+   "basis": "referee: the line checks pass; obs names an unknown fact"
+  },
+  {
+   "case": "K12",
+   "sealed": {
+    "ok": false,
+    "failures": [
+     {
+      "code": "CHART_LINE_MISMATCH",
+      "i": 0
+     }
+    ]
+   },
+   "decided": {
+    "ok": false,
+    "failures": [
+     {
+      "code": "CHART_POINT_MISMATCH",
+      "i": 0
+     }
+    ]
+   },
+   "basis": "referee: the line checks pass; obs names an unknown fact"
+  }
+ ]
+}

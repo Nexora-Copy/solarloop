@@ -1,0 +1,150 @@
+{
+ "_about": "The only place a number shown on the page may come from (SPEC section 7, F3). Every fact: value, unit, type (observed | calculated | assumed | illustrative), geography, period, source, transformation, limitation. Written by Claude Code, 14 Dec 2026.",
+ "facts": {
+  "pvcycle_flanders_2024": {
+   "value": 1305,
+   "unit": "t",
+   "type": "observed",
+   "geography": "Flanders",
+   "period": "2024",
+   "source": "PV CYCLE Belgium, annual report 2024",
+   "transformation": "none",
+   "limitation": "Only panels collected through PV CYCLE; other channels (direct to recyclers, export, storage) are not included."
+  },
+  "pvcycle_belgium_2024": {
+   "value": 1491,
+   "unit": "t",
+   "type": "observed",
+   "geography": "Belgium",
+   "period": "2024",
+   "source": "PV CYCLE Belgium, annual report 2024",
+   "transformation": "none",
+   "limitation": "PV CYCLE channel only."
+  },
+  "pvcycle_points_flanders": {
+   "value": 61,
+   "unit": "collection points",
+   "type": "observed",
+   "geography": "Flanders",
+   "period": "2024",
+   "source": "PV CYCLE Belgium, annual report 2024",
+   "transformation": "none",
+   "limitation": "The list of points with addresses is still being verified."
+  },
+  "pvcycle_pickup_share_2024": {
+   "value": 79,
+   "unit": "% of used panels collected",
+   "type": "observed",
+   "geography": "Belgium",
+   "period": "2024",
+   "source": "PV CYCLE Belgium, annual report 2024",
+   "transformation": "none",
+   "limitation": "Share of collected used panels that came by on-site pickup (the report says panels, not tonnage)."
+  },
+  "route_panel_limit": {
+   "value": 40,
+   "unit": "panels",
+   "type": "observed",
+   "geography": "Belgium",
+   "period": "as of 14 Dec 2026",
+   "source": "PV CYCLE Belgium website: FAQ ('vanaf 40 panelen' = pickup) and pickup page ('minder dan 40' = collection point, 'meer dan 40' = pickup), opened 14 Dec 2026",
+   "transformation": "none",
+   "limitation": "PV CYCLE's own pages differ for exactly 40 panels; the app says so."
+  },
+  "pvcycle_fee_per_panel": {
+   "value": 1.5,
+   "digits": 2,
+   "unit": "€ per panel (environmental contribution, framed silicon panels)",
+   "type": "observed",
+   "geography": "Belgium",
+   "period": "as of 14 Dec 2026",
+   "source": "PV CYCLE Belgium FAQ, opened 14 Dec 2026",
+   "transformation": "none",
+   "limitation": "Charged by producers and importers when new panels are sold (down from €2 on 1 July 2023); harder-to-recycle panels pay more. Funds free collection."
+  },
+  "reuse_performance_figure": {
+   "value": 80,
+   "unit": "% of original performance",
+   "type": "observed",
+   "geography": "Belgium (one operator)",
+   "period": "2026",
+   "source": "Sirris, 4 Sep 2026, on Recma",
+   "transformation": "none",
+   "limitation": "A performance figure used by one operator, not a safety threshold and not a legal criterion. Its baseline is the panel's original performance; the tool compares it with measured power as % of nameplate, treating nameplate as the original performance (an assumption: new panels can differ a little from nameplate)."
+  },
+  "recma_share_reusable": {
+   "value": 10,
+   "unit": "% of incoming panels (around)",
+   "type": "observed",
+   "geography": "Belgium (one operator)",
+   "period": "2026",
+   "source": "Sirris, 4 Sep 2026, on Recma: 'around 10 per cent'",
+   "transformation": "none",
+   "limitation": "One operator's incoming stream; not representative of all panels."
+  },
+  "implausible_power_limit": {
+   "value": 105,
+   "unit": "% of nameplate",
+   "type": "assumed",
+   "geography": "n/a",
+   "period": "n/a",
+   "source": "SolarLoop rule R3 (our assumption)",
+   "transformation": "none",
+   "limitation": "Above this a reading is treated as implausible; our own rule, not a standard."
+  },
+  "weibull_T": {
+   "value": 30,
+   "unit": "years",
+   "type": "assumed",
+   "geography": "global model",
+   "period": "2016",
+   "source": "IRENA and IEA-PVPS (2016), End-of-Life Management: Solar Photovoltaic Panels",
+   "transformation": "none",
+   "limitation": "IRENA calls it the average lifetime; in the formula it is the scale (about 63% of panels are lost by this age). Not measured for Flanders."
+  },
+  "weibull_alpha_regular": {
+   "value": 5.3759,
+   "digits": 4,
+   "unit": "shape factor",
+   "type": "assumed",
+   "geography": "global model",
+   "period": "2016",
+   "source": "IRENA and IEA-PVPS (2016)",
+   "transformation": "none",
+   "limitation": "Model parameter."
+  },
+  "weibull_alpha_early": {
+   "value": 2.4928,
+   "digits": 4,
+   "unit": "shape factor",
+   "type": "assumed",
+   "geography": "global model",
+   "period": "2016",
+   "source": "IRENA and IEA-PVPS (2016)",
+   "transformation": "none",
+   "limitation": "Model parameter; known to overpredict early removals."
+  },
+  "dcac_low": {
+   "value": 1.0,
+   "digits": 2,
+   "unit": "DC/AC ratio",
+   "type": "assumed",
+   "geography": "Flanders",
+   "period": "all cohorts",
+   "source": "Our lower bound: panels sized exactly to the inverter",
+   "transformation": "none",
+   "limitation": "Most installations have more panel power than inverter power, so this undercounts; shown as a lower bound only."
+  },
+  "dcac_central": {
+   "value": 1.21,
+   "digits": 2,
+   "unit": "DC/AC ratio",
+   "type": "assumed",
+   "geography": "Flanders",
+   "period": "2024 report",
+   "source": "IEA-PVPS Task 1, National Survey Report of PV Power Applications in Belgium 2024, Table 1: Flemish figures are in AC; 'The average considered DC/AC ratio is 1.21 (estimation)'",
+   "transformation": "none",
+   "limitation": "An estimated average, not measured per installation or per year."
+  }
+ }
+}

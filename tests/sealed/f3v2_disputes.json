@@ -1,0 +1,113 @@
+{
+ "what": "Cases where site/f3.js differs from ChatGPT's sealed key (chatgpt_sealed_f3v2_v1.json). A third family (DeepSeek, new chat, 15 Dec 2026) judged them BLIND (answers labelled X/Y, shuffled, authors hidden) against the spec text only. The sealed key itself is never edited.",
+ "referee": "DeepSeek (chat.deepseek.com, new chat), 15 Dec 2026",
+ "brief_sha256": "5a846befee8ff848c914d5f99dc212940eb243b9c2aefb17a2f6ab2cf5b73a0b",
+ "verdict_text": "K1 X (Rule 5: char before U+2212 is '-', so 6 becomes -6) | K2 UNCLEAR (spec does not say whether leading .5 becomes 0.5 or 5) | K3 Y (12.2(4): '10' has no t) | K4 X (same rule) | K5 Y (same rule)",
+ "cases": [
+  {
+   "case": "P27",
+   "referee": "K1",
+   "sealed": {
+    "numbers": [
+     5,
+     6
+    ],
+    "dates": [],
+    "errors": []
+   },
+   "decided": {
+    "numbers": [
+     5,
+     -6
+    ],
+    "dates": [],
+    "errors": []
+   },
+   "basis": "referee: spec rule 5 text"
+  },
+  {
+   "case": "P30",
+   "referee": "K2",
+   "sealed": {
+    "numbers": [
+     0.5,
+     305
+    ],
+    "dates": [],
+    "errors": []
+   },
+   "decided": {
+    "numbers": [
+     5,
+     305
+    ],
+    "dates": [],
+    "errors": []
+   },
+   "basis": "referee UNCLEAR; decided by SPEC v1.14 clarification (a token starts with a digit; a dot before it is not part of it)"
+  },
+  {
+   "case": "C17",
+   "referee": "K3",
+   "sealed": {
+    "ok": true,
+    "failures": []
+   },
+   "decided": {
+    "ok": false,
+    "failures": [
+     {
+      "code": "UNIT_MISMATCH",
+      "i": 0
+     }
+    ]
+   },
+   "basis": "referee: spec 12.2 check 4"
+  },
+  {
+   "case": "C19",
+   "referee": "K4",
+   "sealed": {
+    "ok": true,
+    "failures": []
+   },
+   "decided": {
+    "ok": false,
+    "failures": [
+     {
+      "code": "UNIT_MISMATCH",
+      "i": 0
+     }
+    ]
+   },
+   "basis": "referee: spec 12.2 check 4"
+  },
+  {
+   "case": "C52",
+   "referee": "K5",
+   "sealed": {
+    "ok": false,
+    "failures": [
+     {
+      "code": "CALC_SOURCE_BAD",
+      "i": 1
+     }
+    ]
+   },
+   "decided": {
+    "ok": false,
+    "failures": [
+     {
+      "code": "UNIT_MISMATCH",
+      "i": 0
+     },
+     {
+      "code": "CALC_SOURCE_BAD",
+      "i": 1
+     }
+    ]
+   },
+   "basis": "referee: spec 12.2 check 4"
+  }
+ ]
+}

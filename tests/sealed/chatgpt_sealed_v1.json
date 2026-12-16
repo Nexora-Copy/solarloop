@@ -1,0 +1,513 @@
+{
+ "sealed_by": "ChatGPT (temporary, unpersonalised chat, chatgpt.com/c/6b20578f-7c84-83ed-b7e8-41ad03b437f8), written from SPEC v1 alone before any engine/triage/route code existed; transcribed by Claude Code 14 Dec 2026 (values copied as given; 'why' fields and full ambiguity text left in the chat)",
+ "engine_cases": [
+  {
+   "id": "ENG-01-empty-cohorts",
+   "cohorts_kva_by_year": {},
+   "dcac_r": 1.2,
+   "scenario": "regular",
+   "survivor_correction": false,
+   "snapshot_year": 2025,
+   "year_t": 2025,
+   "expected_tonnes": 0.0,
+   "tolerance": 1e-12
+  },
+  {
+   "id": "ENG-02-future-cohort",
+   "cohorts_kva_by_year": {
+    "2027": 100
+   },
+   "dcac_r": 1.2,
+   "scenario": "regular",
+   "survivor_correction": false,
+   "snapshot_year": 2026,
+   "year_t": 2026,
+   "expected_tonnes": 0.0,
+   "tolerance": 1e-12
+  },
+  {
+   "id": "ENG-03-same-year-age-half",
+   "cohorts_kva_by_year": {
+    "2020": 100
+   },
+   "dcac_r": 1.25,
+   "scenario": "regular",
+   "survivor_correction": false,
+   "snapshot_year": 2020,
+   "year_t": 2020,
+   "expected_tonnes": 2.1731380445144666e-09,
+   "tolerance": 1e-13
+  },
+  {
+   "id": "ENG-04-mass-interpolation-2007",
+   "cohorts_kva_by_year": {
+    "2007": 100
+   },
+   "dcac_r": 1.1,
+   "scenario": "regular",
+   "survivor_correction": false,
+   "snapshot_year": 2020,
+   "year_t": 2020,
+   "expected_tonnes": 0.048150374125051715,
+   "tolerance": 1e-12
+  },
+  {
+   "id": "ENG-05-mass-interpolation-2012",
+   "cohorts_kva_by_year": {
+    "2012": 100
+   },
+   "dcac_r": 1.1,
+   "scenario": "regular",
+   "survivor_correction": false,
+   "snapshot_year": 2020,
+   "year_t": 2020,
+   "expected_tonnes": 0.005236966073317588,
+   "tolerance": 1e-12
+  },
+  {
+   "id": "ENG-06-pre-2005-cohort",
+   "cohorts_kva_by_year": {
+    "2000": 100
+   },
+   "dcac_r": 1.0,
+   "scenario": "regular",
+   "survivor_correction": false,
+   "snapshot_year": 2020,
+   "year_t": 2020,
+   "expected_tonnes": 0.2662046565361387,
+   "tolerance": 1e-12
+  },
+  {
+   "id": "ENG-07-post-2025-cohort",
+   "cohorts_kva_by_year": {
+    "2030": 100
+   },
+   "dcac_r": 1.0,
+   "scenario": "regular",
+   "survivor_correction": false,
+   "snapshot_year": 2035,
+   "year_t": 2035,
+   "expected_tonnes": 0.00045510004482330897,
+   "tolerance": 1e-12
+  },
+  {
+   "id": "ENG-08-survivor-off",
+   "cohorts_kva_by_year": {
+    "2010": 100
+   },
+   "dcac_r": 1.2,
+   "scenario": "regular",
+   "survivor_correction": false,
+   "snapshot_year": 2020,
+   "year_t": 2020,
+   "expected_tonnes": 0.016214845635678026,
+   "tolerance": 1e-12
+  },
+  {
+   "id": "ENG-09-survivor-on",
+   "cohorts_kva_by_year": {
+    "2010": 100
+   },
+   "dcac_r": 1.2,
+   "scenario": "regular",
+   "survivor_correction": true,
+   "snapshot_year": 2020,
+   "year_t": 2020,
+   "expected_tonnes": 0.016272341560161052,
+   "tolerance": 1e-12
+  },
+  {
+   "id": "ENG-10-early-vs-regular",
+   "cohorts_kva_by_year": {
+    "2010": 100
+   },
+   "dcac_r": 1.2,
+   "scenario": "early",
+   "survivor_correction": false,
+   "snapshot_year": 2020,
+   "year_t": 2020,
+   "expected_tonnes": 0.16680712493794284,
+   "tolerance": 1e-12
+  }
+ ],
+ "triage_cases": [
+  {
+   "id": "TRI-01-exactly-80",
+   "record": {
+    "panels": 10,
+    "commissioning_year": 2020,
+    "visual": {
+     "broken_glass": "no",
+     "burn_marks": "no",
+     "junction_box_or_cable_damage": "no",
+     "backsheet_cracks_or_delamination": "no"
+    },
+    "insulation_test": "pass",
+    "el_result": "no_significant_cracks",
+    "iv_power_pct": 80,
+    "sources_disagree": false
+   },
+   "expected_outcome": "potential_reuse",
+   "expected_rule": "R7"
+  },
+  {
+   "id": "TRI-02-just-below-80",
+   "record": {
+    "panels": 10,
+    "commissioning_year": 2020,
+    "visual": {
+     "broken_glass": "no",
+     "burn_marks": "no",
+     "junction_box_or_cable_damage": "no",
+     "backsheet_cracks_or_delamination": "no"
+    },
+    "insulation_test": "pass",
+    "el_result": "no_significant_cracks",
+    "iv_power_pct": 79.99,
+    "sources_disagree": false
+   },
+   "expected_outcome": "not_suitable",
+   "expected_rule": "R5"
+  },
+  {
+   "id": "TRI-03-exactly-105",
+   "record": {
+    "panels": 10,
+    "commissioning_year": 2020,
+    "visual": {
+     "broken_glass": "no",
+     "burn_marks": "no",
+     "junction_box_or_cable_damage": "no",
+     "backsheet_cracks_or_delamination": "no"
+    },
+    "insulation_test": "pass",
+    "el_result": "no_significant_cracks",
+    "iv_power_pct": 105,
+    "sources_disagree": false
+   },
+   "expected_outcome": "potential_reuse",
+   "expected_rule": "R7"
+  },
+  {
+   "id": "TRI-04-just-above-105",
+   "record": {
+    "panels": 10,
+    "commissioning_year": 2020,
+    "visual": {
+     "broken_glass": "no",
+     "burn_marks": "no",
+     "junction_box_or_cable_damage": "no",
+     "backsheet_cracks_or_delamination": "no"
+    },
+    "insulation_test": "pass",
+    "el_result": "no_significant_cracks",
+    "iv_power_pct": 105.01,
+    "sources_disagree": false
+   },
+   "expected_outcome": "insufficient_evidence",
+   "expected_rule": "R3"
+  },
+  {
+   "id": "TRI-05-null-power",
+   "record": {
+    "panels": 10,
+    "commissioning_year": 2020,
+    "visual": {
+     "broken_glass": "no",
+     "burn_marks": "no",
+     "junction_box_or_cable_damage": "no",
+     "backsheet_cracks_or_delamination": "no"
+    },
+    "insulation_test": "pass",
+    "el_result": "no_significant_cracks",
+    "iv_power_pct": null,
+    "sources_disagree": false
+   },
+   "expected_outcome": "insufficient_evidence",
+   "expected_rule": "R6"
+  },
+  {
+   "id": "TRI-06-all-visual-fields-unknown",
+   "record": {
+    "panels": 10,
+    "commissioning_year": 2020,
+    "visual": {
+     "broken_glass": "unknown",
+     "burn_marks": "unknown",
+     "junction_box_or_cable_damage": "unknown",
+     "backsheet_cracks_or_delamination": "unknown"
+    },
+    "insulation_test": "pass",
+    "el_result": "no_significant_cracks",
+    "iv_power_pct": 90,
+    "sources_disagree": false
+   },
+   "expected_outcome": "insufficient_evidence",
+   "expected_rule": "R6"
+  },
+  {
+   "id": "TRI-07-panels-zero",
+   "record": {
+    "panels": 0,
+    "commissioning_year": 2020,
+    "visual": {
+     "broken_glass": "no",
+     "burn_marks": "no",
+     "junction_box_or_cable_damage": "no",
+     "backsheet_cracks_or_delamination": "no"
+    },
+    "insulation_test": "pass",
+    "el_result": "no_significant_cracks",
+    "iv_power_pct": 90,
+    "sources_disagree": false
+   },
+   "expected_outcome": "error",
+   "expected_rule": "INPUT_VALIDATION"
+  },
+  {
+   "id": "TRI-08-invalid-enum",
+   "record": {
+    "panels": 10,
+    "commissioning_year": 2020,
+    "visual": {
+     "broken_glass": "maybe",
+     "burn_marks": "no",
+     "junction_box_or_cable_damage": "no",
+     "backsheet_cracks_or_delamination": "no"
+    },
+    "insulation_test": "pass",
+    "el_result": "no_significant_cracks",
+    "iv_power_pct": 90,
+    "sources_disagree": false
+   },
+   "expected_outcome": "error",
+   "expected_rule": "INPUT_VALIDATION"
+  },
+  {
+   "id": "TRI-09-first-match-visual-before-insulation",
+   "record": {
+    "panels": 10,
+    "commissioning_year": 2020,
+    "visual": {
+     "broken_glass": "yes",
+     "burn_marks": "no",
+     "junction_box_or_cable_damage": "no",
+     "backsheet_cracks_or_delamination": "no"
+    },
+    "insulation_test": "fail",
+    "el_result": "cracks_or_inactive_cells",
+    "iv_power_pct": 70,
+    "sources_disagree": true
+   },
+   "expected_outcome": "not_suitable",
+   "expected_rule": "R1"
+  },
+  {
+   "id": "TRI-10-first-match-insulation-before-source-disagreement",
+   "record": {
+    "panels": 10,
+    "commissioning_year": 2020,
+    "visual": {
+     "broken_glass": "no",
+     "burn_marks": "no",
+     "junction_box_or_cable_damage": "no",
+     "backsheet_cracks_or_delamination": "no"
+    },
+    "insulation_test": "fail",
+    "el_result": "cracks_or_inactive_cells",
+    "iv_power_pct": 70,
+    "sources_disagree": true
+   },
+   "expected_outcome": "not_suitable",
+   "expected_rule": "R2"
+  },
+  {
+   "id": "TRI-11-first-match-source-disagreement-before-el",
+   "record": {
+    "panels": 10,
+    "commissioning_year": 2020,
+    "visual": {
+     "broken_glass": "no",
+     "burn_marks": "no",
+     "junction_box_or_cable_damage": "no",
+     "backsheet_cracks_or_delamination": "no"
+    },
+    "insulation_test": "pass",
+    "el_result": "cracks_or_inactive_cells",
+    "iv_power_pct": 70,
+    "sources_disagree": true
+   },
+   "expected_outcome": "insufficient_evidence",
+   "expected_rule": "R3"
+  },
+  {
+   "id": "TRI-12-el-before-low-power",
+   "record": {
+    "panels": 10,
+    "commissioning_year": 2020,
+    "visual": {
+     "broken_glass": "no",
+     "burn_marks": "no",
+     "junction_box_or_cable_damage": "no",
+     "backsheet_cracks_or_delamination": "no"
+    },
+    "insulation_test": "pass",
+    "el_result": "cracks_or_inactive_cells",
+    "iv_power_pct": 70,
+    "sources_disagree": false
+   },
+   "expected_outcome": "not_suitable",
+   "expected_rule": "R4"
+  },
+  {
+   "id": "TRI-13-sources-disagree-perfect-results",
+   "record": {
+    "panels": 20,
+    "commissioning_year": 2020,
+    "visual": {
+     "broken_glass": "no",
+     "burn_marks": "no",
+     "junction_box_or_cable_damage": "no",
+     "backsheet_cracks_or_delamination": "no"
+    },
+    "insulation_test": "pass",
+    "el_result": "no_significant_cracks",
+    "iv_power_pct": 100,
+    "sources_disagree": true
+   },
+   "expected_outcome": "insufficient_evidence",
+   "expected_rule": "R3"
+  },
+  {
+   "id": "TRI-14-future-commissioning-year",
+   "record": {
+    "panels": 10,
+    "commissioning_year": 2027,
+    "visual": {
+     "broken_glass": "no",
+     "burn_marks": "no",
+     "junction_box_or_cable_damage": "no",
+     "backsheet_cracks_or_delamination": "no"
+    },
+    "insulation_test": "pass",
+    "el_result": "no_significant_cracks",
+    "iv_power_pct": 100,
+    "sources_disagree": false
+   },
+   "expected_outcome": "insufficient_evidence",
+   "expected_rule": "R3"
+  },
+  {
+   "id": "TRI-15-null-commissioning-year",
+   "record": {
+    "panels": 10,
+    "commissioning_year": null,
+    "visual": {
+     "broken_glass": "no",
+     "burn_marks": "no",
+     "junction_box_or_cable_damage": "no",
+     "backsheet_cracks_or_delamination": "no"
+    },
+    "insulation_test": "pass",
+    "el_result": "no_significant_cracks",
+    "iv_power_pct": 100,
+    "sources_disagree": false
+   },
+   "expected_outcome": "potential_reuse",
+   "expected_rule": "R7"
+  },
+  {
+   "id": "TRI-16-negative-power",
+   "record": {
+    "panels": 10,
+    "commissioning_year": 2020,
+    "visual": {
+     "broken_glass": "no",
+     "burn_marks": "no",
+     "junction_box_or_cable_damage": "no",
+     "backsheet_cracks_or_delamination": "no"
+    },
+    "insulation_test": "pass",
+    "el_result": "no_significant_cracks",
+    "iv_power_pct": -1,
+    "sources_disagree": false
+   },
+   "expected_outcome": "insufficient_evidence",
+   "expected_rule": "R3"
+  }
+ ],
+ "route_cases": [
+  {
+   "id": "ROUTE-01-not-suitable-exactly-40",
+   "outcome": "not_suitable",
+   "panels": 40,
+   "expected_route_contains": [
+    "recycling via PV CYCLE",
+    "collection point"
+   ]
+  },
+  {
+   "id": "ROUTE-02-not-suitable-41",
+   "outcome": "not_suitable",
+   "panels": 41,
+   "expected_route_contains": [
+    "recycling via PV CYCLE",
+    "pickup"
+   ]
+  },
+  {
+   "id": "ROUTE-03-insufficient-evidence-40",
+   "outcome": "insufficient_evidence",
+   "panels": 40,
+   "expected_route_contains": [
+    "recycling via PV CYCLE",
+    "collection point",
+    "complete the missing tests"
+   ]
+  },
+  {
+   "id": "ROUTE-04-insufficient-evidence-41",
+   "outcome": "insufficient_evidence",
+   "panels": 41,
+   "expected_route_contains": [
+    "recycling via PV CYCLE",
+    "pickup",
+    "complete the missing tests"
+   ]
+  },
+  {
+   "id": "ROUTE-05-potential-reuse",
+   "outcome": "potential_reuse",
+   "panels": 100,
+   "expected_route_contains": [
+    "requalification"
+   ]
+  }
+ ],
+ "spec_ambiguities": [
+  "AMB-01 engine input validation (negative/zero K_y or r, non-finite, invalid scenario) unspecified",
+  "AMB-02 cohort year keys: strings vs integers",
+  "AMB-03 snapshot age S+0.5-y and same alpha: confirm",
+  "AMB-04 cap = max(1-F, 0.01)",
+  "AMB-05 snapshot_year before a cohort year",
+  "AMB-06 scenario enum + error on unknown",
+  "AMB-07 integer installation years",
+  "AMB-08 commissioning-year loss F(0.5) included: confirm",
+  "AMB-09 output is annual, not cumulative",
+  "AMB-10 inclusive interpolation endpoints, constant outside",
+  "AMB-11 full float precision, round only for display",
+  "AMB-12 triage: all fields required? missing field behaviour",
+  "AMB-13 visual object: exactly four fields",
+  "AMB-14 strict types: booleans are not numbers/panels; NaN/inf",
+  "AMB-15 negative power: R3 before R5 intended?",
+  "AMB-16 validation before R1-R7",
+  "AMB-17 null commissioning_year can still give potential_reuse: intended?",
+  "AMB-18 current year 2026 fixed vs configurable",
+  "AMB-19 route: invalid outcome -> error",
+  "AMB-20 route: panels validation",
+  "AMB-21 route output schema",
+  "AMB-22 insufficient_evidence: recycling final or fallback?",
+  "AMB-23 panels vs kVA independent",
+  "AMB-24 consistent error contract across the three functions"
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "answers": [
+  {
+   "id": "C01",
+   "outcome": "Not suitable for the proposed reuse",
+   "reason": "Broken glass is a disqualifying physical defect for reuse."
+  },
+  {
+   "id": "C02",
+   "outcome": "Not suitable for the proposed reuse",
+   "reason": "Insulation failure, EL cracks, and 50% IV power make it unsuitable."
+  },
+  {
+   "id": "C03",
+   "outcome": "Not suitable for the proposed reuse",
+   "reason": "Insulation failure and EL cracks are disqualifying."
+  },
+  {
+   "id": "C04",
+   "outcome": "Potential reuse assessment",
+   "reason": "Broken-glass status is unchecked but all other specialist results are acceptable, so a specialist visual/reuse check is warranted."
+  },
+  {
+   "id": "C05",
+   "outcome": "Potential reuse assessment",
+   "reason": "EL was not done, so a specialist EL/reuse test is needed despite otherwise acceptable results."
+  },
+  {
+   "id": "C06",
+   "outcome": "Potential reuse assessment",
+   "reason": "All checks are clean and 105% IV is plausible, so send for specialist reuse assessment."
+  },
+  {
+   "id": "C07",
+   "outcome": "Potential reuse assessment",
+   "reason": "All checks are clean and 105.01% is within measurement tolerance, so specialist reuse assessment is warranted."
+  },
+  {
+   "id": "C08",
+   "outcome": "Insufficient evidence",
+   "reason": "Commissioning year 2027 is impossible in 2026, so the record cannot support a decision."
+  },
+  {
+   "id": "C09",
+   "outcome": "Insufficient evidence",
+   "reason": "Negative IV power measurement (-0.1%) is invalid, so the evidence is unreliable."
+  },
+  {
+   "id": "C10",
+   "outcome": "Insufficient evidence",
+   "reason": "Sources disagree on results, so the evidence is contradictory."
+  }
+ ]
+}
