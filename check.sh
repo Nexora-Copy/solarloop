@@ -21,6 +21,7 @@ run node tests/f3_gaps_sealed.test.mjs
 run node tests/sealed/fresh_reviewer/rv3_f3.test.mjs
 run python3 -I tests/test_results_fresh.py
 run node tests/sealed/compare_judges/rv4_judges.test.mjs
+run node tests/sealed/pvcycle_40_v119.test.mjs
 python3 -I build_single.py --f3 >/dev/null || fail=1
 # F3 v2 page check (SPEC 12.4): headless Chrome on the test copy; prints one line, exit 0 pass, 1 fail, 2 could not run.
 page=0; [ "$fail" -eq 0 ] && { sh tests/f3_page.sh; page=$?; }
