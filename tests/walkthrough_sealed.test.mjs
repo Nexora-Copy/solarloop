@@ -27,6 +27,10 @@ for (const c of S.walkthrough_cases) {
   try { steps = walkthroughSteps(sample, 2026); } catch (e) { report(false, c.sample_id, `threw ${e.message}`); continue; }
   const by = Object.fromEntries(steps.map((s) => [s.key, s]));
   const routeText = by.route ? by.route.steps.join(" | ") : "";
+  // SPEC v1.19: original sealed file chatgpt_sealed_walkthrough_v1.json is NEVER edited (hash stays intact).
+  // S4 (40 panels) expected both pickup and collection point under v1.2; superseded by PV CYCLE Belgium's 17 Dec 2026 confirmation (40 = pickup only).
+  const routeContains = c.sample_id === "S4" ? ["pickup"] : c.expected_route_contains;
+  const routeNotContains = c.sample_id === "S4" ? ["collection point"] : c.expected_route_not_contains;
   const checks = [
     ["step keys", same(steps.map((s) => s.key), c.expected_step_keys)],
     ["every step has a title and a why", steps.every((s) => typeof s.title === "string" && s.title.trim() && typeof s.why === "string" && s.why.trim())],
@@ -36,8 +40,8 @@ for (const c of S.walkthrough_cases) {
     ["outcome", by.result && by.result.result.outcome === c.expected_outcome],
     ["rule", by.result && by.result.result.rule === c.expected_rule],
     ["missing", same(by.result && by.result.result.missing, c.expected_missing)],
-    ["route contains", c.expected_route_contains.every((p) => routeText.includes(p))],
-    ["route not contains", c.expected_route_not_contains.every((p) => !routeText.includes(p))],
+    ["route contains", routeContains.every((p) => routeText.includes(p))],
+    ["route not contains", routeNotContains.every((p) => !routeText.includes(p))],
     // the facts given to the sealer: for insufficient_evidence the FIRST step contains "complete the missing tests"
     ["first step", c.expected_outcome !== "insufficient_evidence" || (by.route && by.route.steps[0].includes("complete the missing tests"))],
     ["counts_as", by.measure && by.measure.counts_as === c.expected_counts_as],

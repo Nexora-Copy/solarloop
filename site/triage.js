@@ -149,7 +149,7 @@ export function applyU1(rec, attested) {
   return copy;
 }
 
-const SRC_PVCYCLE = "PV CYCLE Belgium website (opened 14 Dec 2026): collection points for 'minder dan 40' panels; free pickup for 'meer dan 40' (pickup page) or 'vanaf 40' (FAQ)";
+const SRC_PVCYCLE = "PV CYCLE Belgium (direct email replies, 17 & 18 Dec 2026; website opened 14 Dec 2026): collection points under 40 panels; free on-site pickup from 40 panels; panels handed over to PV CYCLE are treated as waste and not tested for reuse";
 const SRC_FAQ = "PV CYCLE Belgium FAQ (opened 14 Dec 2026)";
 const SRC_VLAREMA = "VLAREMA art. 5.2.5.6, 5.2.5.7 and 5.2.5.10 and the ministerial decree of 23 June 2017 (M.B. hergebruik AEEA), Annex 2: EMIS Navigator, version of 15 Dec 2026 (opened 15 Dec 2026)";
 const SRC_AREI = "vlaanderen.be, AREI-keuring van uw zonnepanelen (opened 15 Dec 2026): the inspection must happen before the panels are put into use";
@@ -159,18 +159,16 @@ export const SOURCE_TEXTS = Object.freeze([SRC_IEA, SRC_RECMA, SRC_PVCYCLE, SRC_
 export function route(outcome, panels) {
   oneOf("outcome", outcome, OUTCOMES);
   if (!isPositiveInt(panels)) throw new InputError("panels must be an integer >= 1");
-  // SPEC v1.2: PV CYCLE's own pages disagree at exactly 40 (FAQ "vanaf 40" = pickup; pickup page "meer dan 40"), so 40 gets both.
+  // SPEC v1.19: PV CYCLE Belgium confirmed by email (17 Dec 2026) that "vanaf 40" and "meer dan 40" mean the same: 40 or more = free pickup; <40 = collection point.
   const recycle = panels < 40
     ? `recycling via PV CYCLE: bring the ${panels} panel(s) to a PV CYCLE collection point (make an appointment first)`
-    : panels > 40
-      ? `recycling via PV CYCLE: request a free on-site pickup for the ${panels} panels`
-      : `recycling via PV CYCLE: for exactly 40 panels PV CYCLE's own pages differ (its FAQ offers a free on-site pickup from 40 panels; its other pages send fewer than 40 to a collection point), so ask PV CYCLE whether to book a pickup or a collection point`;
+    : `recycling via PV CYCLE: request a free on-site pickup for the ${panels} panels`;
   if (outcome === "potential_reuse")
     return { steps: ["requalification by a qualified operator before any reuse; do not send the panels to the shredder first",
       "the panels may only be reused as second-hand equipment if they meet the Flemish reuse criteria for used electrical equipment; if they don't, the law says they must be handled as waste (and the ministerial decree that sets those criteria has no functionality test for solar panels, so in our reading the requalifying operator has to document its own tests)",
       "before the panels are used again: an AREI inspection by a recognised inspection body, done before the installation is switched on",
-      "note: PV CYCLE itself says reuse is not easy today (testing, safety, and a market for used panels)"],
-      sources: [SRC_RECMA, SRC_FAQ, SRC_VLAREMA, SRC_AREI] };
+      "note: PV CYCLE Belgium confirmed directly that panels handed over to them are treated as waste and are not tested for reuse, so screening must happen before handover; PV CYCLE also notes reuse is not easy today (testing, safety, and a market for used panels)"],
+      sources: [SRC_RECMA, SRC_PVCYCLE, SRC_FAQ, SRC_VLAREMA, SRC_AREI] };
   if (outcome === "insufficient_evidence")
     return { steps: ["complete the missing tests with a qualified specialist before deciding", `if no further testing: ${recycle}`], sources: [SRC_PVCYCLE] };
   return { steps: [recycle], sources: [SRC_PVCYCLE] };

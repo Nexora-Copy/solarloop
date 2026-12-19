@@ -46,10 +46,10 @@
    "unit": "panels",
    "type": "observed",
    "geography": "Belgium",
-   "period": "as of 14 Dec 2026",
-   "source": "PV CYCLE Belgium website: FAQ ('vanaf 40 panelen' = pickup) and pickup page ('minder dan 40' = collection point, 'meer dan 40' = pickup), opened 14 Dec 2026",
+   "period": "as of 17 Dec 2026",
+   "source": "PV CYCLE Belgium direct email confirmation (17 Dec 2026) clarifying website FAQ ('vanaf 40 panelen') and pickup page ('minder dan 40' / 'meer dan 40'): 40 or more panels = free on-site pickup; under 40 = collection point",
    "transformation": "none",
-   "limitation": "PV CYCLE's own pages differ for exactly 40 panels; the app says so."
+   "limitation": "PV CYCLE Belgium confirmed they will align the two website wordings; incoming panels handed over to PV CYCLE are treated as waste and not tested for reuse (direct email, 18 Dec 2026)."
   },
   "pvcycle_fee_per_panel": {
    "value": 1.5,

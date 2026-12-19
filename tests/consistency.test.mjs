@@ -17,7 +17,7 @@ check(`R3 boundary = facts.implausible_power_limit (${X})`, triage(rec(X), 2026)
 check(`route boundary = facts.route_panel_limit (${N})`,
   route("not_suitable", N - 1).steps[0].includes("collection point") && !route("not_suitable", N - 1).steps[0].includes("pickup")
   && route("not_suitable", N + 1).steps[0].includes("pickup") && !route("not_suitable", N + 1).steps[0].includes("collection point")
-  && route("not_suitable", N).steps[0].includes("pickup") && route("not_suitable", N).steps[0].includes("collection point"));
+  && route("not_suitable", N).steps[0].includes("pickup") && !route("not_suitable", N).steps[0].includes("collection point"));
 
 for (const id of ["dcac_low", "dcac_central"]) {
   const key = `regular|r=${facts[id].value.toFixed(2)}|survivor=off`;

@@ -28,7 +28,7 @@ function loadBatches() {
   if (!Array.isArray(list)) return [];
   // Keep only well-formed entries; a broken one is dropped, never shown half-read.
   return list.filter((r) => r && typeof r === "object" && Object.prototype.hasOwnProperty.call(LABELS, r.outcome) && typeof r.rule === "string"
-    && Number.isInteger(r.panels) && r.panels >= 1 && (r.report === null || (typeof r.report === "object" && (() => { try { checkOutcome(r.outcome, r.report); return true; } catch (e) { return false; } })())));
+    && Number.isSafeInteger(r.panels) && r.panels >= 1 && (r.report === null || (typeof r.report === "object" && (() => { try { checkOutcome(r.outcome, r.report); return true; } catch (e) { return false; } })())));
 }
 function exportBatches() {
   const mine = records.filter((r) => !r.sample).map(({ id, ...r }) => r);
