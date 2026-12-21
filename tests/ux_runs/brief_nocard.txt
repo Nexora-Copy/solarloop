@@ -1,0 +1,25 @@
+You are an experienced solar installer in Flanders. Below are 10 records of solar-panel batches that were removed from roofs, and a legend explaining the fields. No rules are given: use your own professional judgment. For each record, decide what should happen to the batch, choosing one of: "Not suitable for the proposed reuse", "Insufficient evidence", "Potential reuse assessment" (= worth sending to a qualified specialist for a reuse test). The current year is 2026.
+
+Answer as JSON only: {"answers":[{"id":"C01","outcome":"...","reason":"one short sentence"}, ...]}
+
+=== RECORD LEGEND ===
+- visual.*: the installer's visual checks. "yes" = the defect was seen, "no" = not seen, "unknown" = not checked.
+- insulation_test: "pass", "fail" or "not_done".
+- el_result (the EL image): "no_significant_cracks", "cracks_or_inactive_cells" or "not_done".
+- iv_power_pct: measured power as % of nameplate; null = not measured.
+- sources_disagree: true = two sources give different results.
+- commissioning_year: the year the panels were first used; null = unknown.
+- panels: the number of panels.
+- All specialist results in these records come with a qualified specialist's written report.
+
+=== RECORDS ===
+C01: {"panels":10,"commissioning_year":2010,"visual":{"broken_glass":"yes","burn_marks":"no","junction_box_or_cable_damage":"no","backsheet_cracks_or_delamination":"no"},"insulation_test":"pass","el_result":"no_significant_cracks","iv_power_pct":90,"sources_disagree":false}
+C02: {"panels":10,"commissioning_year":2027,"visual":{"broken_glass":"yes","burn_marks":"no","junction_box_or_cable_damage":"no","backsheet_cracks_or_delamination":"no"},"insulation_test":"fail","el_result":"cracks_or_inactive_cells","iv_power_pct":50,"sources_disagree":true}
+C03: {"panels":10,"commissioning_year":2027,"visual":{"broken_glass":"no","burn_marks":"no","junction_box_or_cable_damage":"no","backsheet_cracks_or_delamination":"no"},"insulation_test":"fail","el_result":"cracks_or_inactive_cells","iv_power_pct":-1,"sources_disagree":true}
+C04: {"panels":10,"commissioning_year":2010,"visual":{"broken_glass":"unknown","burn_marks":"no","junction_box_or_cable_damage":"no","backsheet_cracks_or_delamination":"no"},"insulation_test":"pass","el_result":"no_significant_cracks","iv_power_pct":90,"sources_disagree":false}
+C05: {"panels":10,"commissioning_year":2010,"visual":{"broken_glass":"no","burn_marks":"no","junction_box_or_cable_damage":"no","backsheet_cracks_or_delamination":"no"},"insulation_test":"pass","el_result":"not_done","iv_power_pct":90,"sources_disagree":false}
+C06: {"panels":10,"commissioning_year":2020,"visual":{"broken_glass":"no","burn_marks":"no","junction_box_or_cable_damage":"no","backsheet_cracks_or_delamination":"no"},"insulation_test":"pass","el_result":"no_significant_cracks","iv_power_pct":105,"sources_disagree":false}
+C07: {"panels":10,"commissioning_year":2020,"visual":{"broken_glass":"no","burn_marks":"no","junction_box_or_cable_damage":"no","backsheet_cracks_or_delamination":"no"},"insulation_test":"pass","el_result":"no_significant_cracks","iv_power_pct":105.01,"sources_disagree":false}
+C08: {"panels":10,"commissioning_year":2027,"visual":{"broken_glass":"no","burn_marks":"no","junction_box_or_cable_damage":"no","backsheet_cracks_or_delamination":"no"},"insulation_test":"pass","el_result":"no_significant_cracks","iv_power_pct":90,"sources_disagree":false}
+C09: {"panels":10,"commissioning_year":2010,"visual":{"broken_glass":"no","burn_marks":"no","junction_box_or_cable_damage":"no","backsheet_cracks_or_delamination":"no"},"insulation_test":"pass","el_result":"no_significant_cracks","iv_power_pct":-0.1,"sources_disagree":false}
+C10: {"panels":10,"commissioning_year":2010,"visual":{"broken_glass":"no","burn_marks":"no","junction_box_or_cable_damage":"no","backsheet_cracks_or_delamination":"no"},"insulation_test":"pass","el_result":"no_significant_cracks","iv_power_pct":90,"sources_disagree":true}

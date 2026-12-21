@@ -1,0 +1,218 @@
+{
+ "sealed_by": "ChatGPT (temporary, unpersonalised), chatgpt.com/c/6b205f3f-de60-83eb-a491-bf3c09824abb, 14 Dec 2026, with its Python tool, from the corrected IRENA mass table (Figure 4 'model data') BEFORE the engine was changed; transcribed by Claude Code ('on'/'off' -> true/false). Supersedes v1 ENG-03/05/06/07, whose expectations encoded the wrong mass values 76/63/63 and the flat 98 before 2005.",
+ "mass_table": [
+  [
+   1980,
+   168
+  ],
+  [
+   1990,
+   146
+  ],
+  [
+   1995,
+   122
+  ],
+  [
+   2000,
+   110
+  ],
+  [
+   2005,
+   98
+  ],
+  [
+   2010,
+   92
+  ],
+  [
+   2015,
+   77
+  ],
+  [
+   2020,
+   65
+  ],
+  [
+   2025,
+   64
+  ],
+  [
+   2030,
+   59
+  ],
+  [
+   2050,
+   43
+  ]
+ ],
+ "engine_cases": [
+  {
+   "id": "ENG-01",
+   "cohorts_kva_by_year": {},
+   "dcac_r": 1.2,
+   "scenario": "regular",
+   "survivor_correction": false,
+   "snapshot_year": 2025,
+   "year_t": 2025,
+   "expected_tonnes": 0.0,
+   "tolerance": 1e-12
+  },
+  {
+   "id": "ENG-02",
+   "cohorts_kva_by_year": {
+    "2027": 100
+   },
+   "dcac_r": 1.2,
+   "scenario": "regular",
+   "survivor_correction": false,
+   "snapshot_year": 2026,
+   "year_t": 2026,
+   "expected_tonnes": 0.0,
+   "tolerance": 1e-12
+  },
+  {
+   "id": "ENG-03",
+   "cohorts_kva_by_year": {
+    "2020": 100
+   },
+   "dcac_r": 1.25,
+   "scenario": "regular",
+   "survivor_correction": false,
+   "snapshot_year": 2020,
+   "year_t": 2020,
+   "expected_tonnes": 2.242126553864132e-09,
+   "tolerance": 1e-12
+  },
+  {
+   "id": "ENG-04",
+   "cohorts_kva_by_year": {
+    "2007": 100
+   },
+   "dcac_r": 1.1,
+   "scenario": "regular",
+   "survivor_correction": false,
+   "snapshot_year": 2020,
+   "year_t": 2020,
+   "expected_tonnes": 0.048150374125051715,
+   "tolerance": 1e-12
+  },
+  {
+   "id": "ENG-05",
+   "cohorts_kva_by_year": {
+    "2012": 100
+   },
+   "dcac_r": 1.1,
+   "scenario": "regular",
+   "survivor_correction": false,
+   "snapshot_year": 2020,
+   "year_t": 2020,
+   "expected_tonnes": 0.005261437877398512,
+   "tolerance": 1e-12
+  },
+  {
+   "id": "ENG-06",
+   "cohorts_kva_by_year": {
+    "2000": 100
+   },
+   "dcac_r": 1.0,
+   "scenario": "regular",
+   "survivor_correction": false,
+   "snapshot_year": 2020,
+   "year_t": 2020,
+   "expected_tonnes": 0.2988011450915842,
+   "tolerance": 1e-12
+  },
+  {
+   "id": "ENG-07",
+   "cohorts_kva_by_year": {
+    "2030": 100
+   },
+   "dcac_r": 1.0,
+   "scenario": "regular",
+   "survivor_correction": false,
+   "snapshot_year": 2035,
+   "year_t": 2035,
+   "expected_tonnes": 0.00042620480388214646,
+   "tolerance": 1e-12
+  },
+  {
+   "id": "ENG-08",
+   "cohorts_kva_by_year": {
+    "2010": 100
+   },
+   "dcac_r": 1.2,
+   "scenario": "regular",
+   "survivor_correction": false,
+   "snapshot_year": 2020,
+   "year_t": 2020,
+   "expected_tonnes": 0.016214845635678026,
+   "tolerance": 1e-12
+  },
+  {
+   "id": "ENG-09",
+   "cohorts_kva_by_year": {
+    "2010": 100
+   },
+   "dcac_r": 1.2,
+   "scenario": "regular",
+   "survivor_correction": true,
+   "snapshot_year": 2020,
+   "year_t": 2020,
+   "expected_tonnes": 0.016272341560161052,
+   "tolerance": 1e-12
+  },
+  {
+   "id": "ENG-10",
+   "cohorts_kva_by_year": {
+    "2010": 100
+   },
+   "dcac_r": 1.2,
+   "scenario": "early",
+   "survivor_correction": false,
+   "snapshot_year": 2020,
+   "year_t": 2020,
+   "expected_tonnes": 0.16680712493794284,
+   "tolerance": 1e-12
+  },
+  {
+   "id": "ENG-11",
+   "cohorts_kva_by_year": {
+    "1985": 100
+   },
+   "dcac_r": 1.0,
+   "scenario": "regular",
+   "survivor_correction": false,
+   "snapshot_year": 2026,
+   "year_t": 2026,
+   "expected_tonnes": 0.05239445293722464,
+   "tolerance": 1e-12
+  },
+  {
+   "id": "ENG-12",
+   "cohorts_kva_by_year": {
+    "2040": 100
+   },
+   "dcac_r": 1.0,
+   "scenario": "regular",
+   "survivor_correction": false,
+   "snapshot_year": 2045,
+   "year_t": 2045,
+   "expected_tonnes": 0.0003684143219998215,
+   "tolerance": 1e-12
+  },
+  {
+   "id": "ENG-13",
+   "cohorts_kva_by_year": {
+    "1970": 100
+   },
+   "dcac_r": 1.0,
+   "scenario": "regular",
+   "survivor_correction": false,
+   "snapshot_year": 2026,
+   "year_t": 2026,
+   "expected_tonnes": 2.1727419863282195e-11,
+   "tolerance": 1e-12
+  }
+ ]
+}

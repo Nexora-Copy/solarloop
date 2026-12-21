@@ -1,0 +1,10 @@
+crew_id,arm,period,panels_removed,panels_diverted,panels_passed_requal,unsafe_routed,screening_minutes
+A,solarloop,pre,40,0,0,0,10
+A,solarloop,post,40,8,6,0,12
+B,solarloop,pre,20,2,1,0,8
+B,solarloop,post,20,6,4,1,14
+C,control,pre,30,1,1,0,5
+C,control,post,30,2,1,0,6
+D,control,pre,10,0,0,0,4
+D,control,post,10,1,0,0,5
+E,solarloop,pre,50,5,5,0,9

@@ -1,0 +1,14 @@
+{
+ "what": "Page-level regressions from reviewers 2 and 3 (16 Dec 2026), written BEFORE the fixes. (1) The headless check must itself click through these states and check each one (reviewer 3: 'name the states one by one'); every state's check must be ok and the count of checked states must be at least min_states. (2) Each planted error must raise exactly its code on the planted element.",
+ "states": ["8 chart settings", "5 samples x every walkthrough step", "5 SAMPLE loads", "5 SAMPLE submits", "a hand-filled real batch", "Measure after saving outcomes"],
+ "min_states": 52,
+ "planted": [
+  {"name": "a SAMPLE form value changed", "code": "SAMPLE_MISMATCH"},
+  {"name": "a route step removed", "code": "LIST_COUNT_MISMATCH"},
+  {"name": "the chart drawn for another setting", "code": "CHART_LINE_MISMATCH"},
+  {"name": "the x-axis labels shifted 5 years", "code": "CHART_LINE_MISMATCH"},
+  {"name": "a Sources row naming another fact's source", "code": "CITE_UNKNOWN"},
+  {"name": "a calculated tonnage shown in MW", "code": "CALC_MAP_MISMATCH"},
+  {"name": "a sample picker title changed", "code": "RULE_TEXT_MISMATCH"}
+ ]
+}

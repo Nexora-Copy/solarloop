@@ -1,0 +1,19 @@
+engine sealed: 19/19
+triage+route sealed: 21/21
+walkthrough sealed: 45/45
+fresh reviewer walkthrough regressions: 11/11
+outcome sealed: 37/37
+second reviewer regressions: 18/18
+own tests: ALL PASS
+consistency: ALL PASS
+F3 v2 sealed: 125/125 (112 cases = ChatGPT's key; 5 disputed, decided by a blind DeepSeek referee / SPEC v1.14)
+F3 v2 reviewer regressions: 40/40
+F3 pins (sources + facts): 1/1
+F3 v2 gaps sealed: 74/74 (58 = ChatGPT's keys; 13 disputed, decided by a blind DeepSeek referee)
+Final-cycle regressions (reviewers 2+3): 17/17
+results fresh + engine = facts: ALL PASS (168 series values, 3 parameters)
+JUDGES REGRESSIONS: 4/4 groups PASS (6 checks)
+F3 PAGE: PASS (215 pieces at load, 0 failures, 52/52 clicked states clean, planted errors caught 31/31)
+tests/f3_page.sh: line 52: 81161 Terminated: 15          ( sleep 120; kill "$cpid" 2> /dev/null && touch "$D/timeout" ) < /dev/null > /dev/null 2>&1
+CHECK: ALL PASS (incl. the F3 v2 page check and all its planted errors)
+EXIT CODE: 0

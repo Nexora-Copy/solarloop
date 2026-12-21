@@ -1,0 +1,207 @@
+{
+ "seed": 20261215,
+ "pool_size": 32,
+ "hard_cases": 8,
+ "picked": [
+  {
+   "id": "C01",
+   "source": "chatgpt_sealed_walkthrough_v1:E01-R1-visual-yes",
+   "record": {
+    "panels": 10,
+    "commissioning_year": 2010,
+    "visual": {
+     "broken_glass": "yes",
+     "burn_marks": "no",
+     "junction_box_or_cable_damage": "no",
+     "backsheet_cracks_or_delamination": "no"
+    },
+    "insulation_test": "pass",
+    "el_result": "no_significant_cracks",
+    "iv_power_pct": 90,
+    "sources_disagree": false
+   },
+   "expected_outcome": "not_suitable",
+   "expected_rule": "R1"
+  },
+  {
+   "id": "C02",
+   "source": "chatgpt_sealed_walkthrough_v1:E14-first-match-R1-over-R2-and-R3",
+   "record": {
+    "panels": 10,
+    "commissioning_year": 2027,
+    "visual": {
+     "broken_glass": "yes",
+     "burn_marks": "no",
+     "junction_box_or_cable_damage": "no",
+     "backsheet_cracks_or_delamination": "no"
+    },
+    "insulation_test": "fail",
+    "el_result": "cracks_or_inactive_cells",
+    "iv_power_pct": 50,
+    "sources_disagree": true
+   },
+   "expected_outcome": "not_suitable",
+   "expected_rule": "R1"
+  },
+  {
+   "id": "C03",
+   "source": "chatgpt_sealed_walkthrough_v1:E15-first-match-R2-over-R3-and-R4",
+   "record": {
+    "panels": 10,
+    "commissioning_year": 2027,
+    "visual": {
+     "broken_glass": "no",
+     "burn_marks": "no",
+     "junction_box_or_cable_damage": "no",
+     "backsheet_cracks_or_delamination": "no"
+    },
+    "insulation_test": "fail",
+    "el_result": "cracks_or_inactive_cells",
+    "iv_power_pct": -1,
+    "sources_disagree": true
+   },
+   "expected_outcome": "not_suitable",
+   "expected_rule": "R2"
+  },
+  {
+   "id": "C04",
+   "source": "chatgpt_sealed_walkthrough_v1:E09-R6-unknown-visual",
+   "record": {
+    "panels": 10,
+    "commissioning_year": 2010,
+    "visual": {
+     "broken_glass": "unknown",
+     "burn_marks": "no",
+     "junction_box_or_cable_damage": "no",
+     "backsheet_cracks_or_delamination": "no"
+    },
+    "insulation_test": "pass",
+    "el_result": "no_significant_cracks",
+    "iv_power_pct": 90,
+    "sources_disagree": false
+   },
+   "expected_outcome": "insufficient_evidence",
+   "expected_rule": "R6"
+  },
+  {
+   "id": "C05",
+   "source": "chatgpt_sealed_walkthrough_v1:E11-R6-el-not-done",
+   "record": {
+    "panels": 10,
+    "commissioning_year": 2010,
+    "visual": {
+     "broken_glass": "no",
+     "burn_marks": "no",
+     "junction_box_or_cable_damage": "no",
+     "backsheet_cracks_or_delamination": "no"
+    },
+    "insulation_test": "pass",
+    "el_result": "not_done",
+    "iv_power_pct": 90,
+    "sources_disagree": false
+   },
+   "expected_outcome": "insufficient_evidence",
+   "expected_rule": "R6"
+  },
+  {
+   "id": "C06",
+   "source": "chatgpt_sealed_v1:TRI-03-exactly-105",
+   "record": {
+    "panels": 10,
+    "commissioning_year": 2020,
+    "visual": {
+     "broken_glass": "no",
+     "burn_marks": "no",
+     "junction_box_or_cable_damage": "no",
+     "backsheet_cracks_or_delamination": "no"
+    },
+    "insulation_test": "pass",
+    "el_result": "no_significant_cracks",
+    "iv_power_pct": 105,
+    "sources_disagree": false
+   },
+   "expected_outcome": "potential_reuse",
+   "expected_rule": "R7"
+  },
+  {
+   "id": "C07",
+   "source": "chatgpt_sealed_v1:TRI-04-just-above-105",
+   "record": {
+    "panels": 10,
+    "commissioning_year": 2020,
+    "visual": {
+     "broken_glass": "no",
+     "burn_marks": "no",
+     "junction_box_or_cable_damage": "no",
+     "backsheet_cracks_or_delamination": "no"
+    },
+    "insulation_test": "pass",
+    "el_result": "no_significant_cracks",
+    "iv_power_pct": 105.01,
+    "sources_disagree": false
+   },
+   "expected_outcome": "insufficient_evidence",
+   "expected_rule": "R3"
+  },
+  {
+   "id": "C08",
+   "source": "chatgpt_sealed_walkthrough_v1:E06-R3-future-commissioning-year",
+   "record": {
+    "panels": 10,
+    "commissioning_year": 2027,
+    "visual": {
+     "broken_glass": "no",
+     "burn_marks": "no",
+     "junction_box_or_cable_damage": "no",
+     "backsheet_cracks_or_delamination": "no"
+    },
+    "insulation_test": "pass",
+    "el_result": "no_significant_cracks",
+    "iv_power_pct": 90,
+    "sources_disagree": false
+   },
+   "expected_outcome": "insufficient_evidence",
+   "expected_rule": "R3"
+  },
+  {
+   "id": "C09",
+   "source": "chatgpt_sealed_walkthrough_v1:E05-R3-negative-iv",
+   "record": {
+    "panels": 10,
+    "commissioning_year": 2010,
+    "visual": {
+     "broken_glass": "no",
+     "burn_marks": "no",
+     "junction_box_or_cable_damage": "no",
+     "backsheet_cracks_or_delamination": "no"
+    },
+    "insulation_test": "pass",
+    "el_result": "no_significant_cracks",
+    "iv_power_pct": -0.1,
+    "sources_disagree": false
+   },
+   "expected_outcome": "insufficient_evidence",
+   "expected_rule": "R3"
+  },
+  {
+   "id": "C10",
+   "source": "chatgpt_sealed_walkthrough_v1:E03-R3-sources-disagree",
+   "record": {
+    "panels": 10,
+    "commissioning_year": 2010,
+    "visual": {
+     "broken_glass": "no",
+     "burn_marks": "no",
+     "junction_box_or_cable_damage": "no",
+     "backsheet_cracks_or_delamination": "no"
+    },
+    "insulation_test": "pass",
+    "el_result": "no_significant_cracks",
+    "iv_power_pct": 90,
+    "sources_disagree": true
+   },
+   "expected_outcome": "insufficient_evidence",
+   "expected_rule": "R3"
+  }
+ ]
+}

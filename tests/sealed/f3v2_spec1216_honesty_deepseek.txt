@@ -1,0 +1,59 @@
+Overclaim/loophole — “Form values loaded from a SAMPLE … value must equal String(record[field]) … A user's own typed values are never checked.”
+Input: <form data-sample-loaded> whose panels input shows 999, while the sample_input piece S3.panels has value="12" matching the S3 record.
+What goes wrong: the check compares the piece value, not the form control value. The form can display the wrong loaded sample value and still pass. The check also cannot know whether a value was loaded from a sample or typed by the user.
+
+Loophole — “when the Assess form holds a SAMPLE (data-sample-loaded on the form), each of panels, commissioning_year, iv_power_pct gives a piece”.
+Input: sample loaded but data-sample-loaded omitted; or only S3.panels piece present and no S3.iv_power_pct piece.
+What goes wrong: no attribute means no pieces/no check; a missing piece for one field is not specified as an error, so the missing field passes.
+
+Loophole — “A path that doesn't resolve to a string → expected = "(no such field)".”
+Input: data-expect-wt="missing/path" and visible text exactly (no such field).
+What goes wrong: the unresolved path uses the same string as the expected text, so the element matches and passes. An unresolved path is not reported as a distinct failure.
+
+Overclaim/loophole — “elements that show a string from the sealed walkthroughSteps carry data-expect-wt="<path>"”.
+Input: an element shows the wrong walkthrough sentence but has no data-expect-wt attribute.
+What goes wrong: no rule piece is created; the “exact wording” check never runs. Nothing enforces that every walkthrough display carries the attribute.
+
+Loophole — “obs.cy must be Y(facts[obs.fact].value) within 0.5 px (else CHART_POINT_MISMATCH).”
+Input: observation point has correct cy but x=9999.
+What goes wrong: only the y-coordinate is checked. The observation can be at the wrong x/year and pass. A missing obs field is also not given an error.
+
+Loophole/unclear — “points must have one point per year of results.years … x must be x0 + (x_last − x0)·(year_i − year_0)/(year_last − year_0) within 0.5 px”.
+Input: results.years=["2020"], or duplicate years, or unsorted years.
+What goes wrong: with one year or duplicate first/last years the denominator is zero/undefined; the spec does not require distinct sorted years, so the x check is undefined and may pass or crash.
+
+Loophole — “point i must have Y(series[key][years[i]]) within 0.5 px … Unknown key or fact → CHART_LINE_MISMATCH.”
+Input: known key but series[key] has no value for years[i].
+What goes wrong: only unknown key/fact is specified. A missing series-year value gives undefined/NaN and has no specified outcome; the checker cannot compute the required y reliably.
+
+Overclaim/loophole — “if after … starts with one of the unit words t, kg, MW, kW, GW, kWh, MWh, %, €, panels, years … → UNIT_MISMATCH.”
+Input: fact unit kg, after text tonnes, USD, modules, or , kg.
+What goes wrong: units outside the short list are not detected; leading punctuation is not removed because only leading spaces are removed. A wrong or missing unit slips through.
+
+Loophole — “after = the first 16 characters of visible text right after the element.”
+Input: after text see the note: kg where kg occurs after character 16.
+What goes wrong: the unit is outside the captured 16 characters, so the check sees no listed unit and passes.
+
+Overclaim/loophole — “Numbers written as words, in plain text only: … whole words two, three, four, … billion … → UNTYPED. ('one' is not on the list: it is mostly a pronoun.)”
+Input: plain text one panel, zero panels, a dozen panels, first panel.
+What goes wrong: none is caught. The heading claims number words are checked, but one, zero, dozen, first, etc. are omitted.
+
+Unclear — “as a whole word or symbol” in the unit check.
+Input: after text total with unit t; or %value with unit %.
+What goes wrong: the spec does not define word/symbol boundaries for t, kg, %, €. It is unclear whether total starts with whole word t and whether %value starts with symbol %.
+
+Unclear/loophole — “sample and step read from the walkthrough box”.
+Input: element was rendered for sample S1/step 1, then the walkthrough box is changed to S2/step 2 before checking.
+What goes wrong: the expected string is resolved from the current box, not the sample/step that produced the displayed element. The check can compare against the wrong source and give a false pass/fail.
+
+Overclaim/loophole — “Chart line (kind chart)” plus point/tick checks.
+Input: correct ticks, points, and obs.cy, but the actual SVG path/line is drawn somewhere else.
+What goes wrong: the described checks verify tick labels and point coordinates, not the plotted line element/path. A chart whose drawn line is wrong can pass.
+
+Loophole/unclear — “ticks = the y-axis labels in drawing order with their y attribute; each label is drawn 4 px below its grid line”.
+Input: a chart piece with ticks missing or with fewer than two ticks; or labels not actually drawn 4 px below grid lines.
+What goes wrong: absent ticks has no specified error beyond the tick-value checks; the 4 px relation is assumed, not verified. The check cannot know the actual grid-line position from the text alone.
+
+Unclear — “First failure only.”
+Input: chart with both a bad tick and a bad point.
+What goes wrong: only the first failure is reported; later failures are not checked or listed. This is not an acceptance loophole, but it makes the check’s coverage and diagnostics unclear.

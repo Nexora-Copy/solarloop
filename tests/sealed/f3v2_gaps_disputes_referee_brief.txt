@@ -1,0 +1,21 @@
+You are an independent referee. Two people wrote expected answers for the same test cases of a number checker. For each case decide which answer follows the SPEC TEXT BELOW (not what you'd prefer), or say UNCLEAR. Answer as a table: case | X, Y or UNCLEAR | the spec sentence that decides it. Be brief.
+
+SPEC (excerpts):
+- A fact = {value, unit, type, geography, period, source, transformation, limitation, digits?}. Checks on a fact piece {kind:"fact", id, cls, text, unit_shown, after?}, first failure only, in this order: unknown id -> FACT_UNKNOWN; any of the 8 fields value, unit, type, geography, period, source, transformation, limitation missing or "" -> FACT_FIELD; type not one of observed, calculated, assumed, illustrative -> FACT_TYPE; cls != the fact's type -> FACT_CLASS; then the shown-number checks; then (only when unit_shown is false and the fact's other checks passed) the unit word check below.
+- Unit word check: `after` = the visible text right after the element. Leading spaces and punctuation (, ; : ( ) [ ] - –) are removed first. A "unit token" = one of %, €, $ (symbols) or the words t, tonnes, tons, kg, g, W, kW, MW, GW, kWh, MWh, GWh, EUR, USD, panels, modules, years (word: only if followed by a non-letter or the end). If the fact's unit starts with "%", after must start with "%"; otherwise if after starts with a unit token that is NOT the first token of the fact's unit -> UNIT_MISMATCH.
+- Chart piece {key, years, ticks:[{text,y,gridY}], points:[[x,y],...], obs:{fact, year, cx, cy}}, first failure wins: CHART_SCALE_BAD (tick problems) ... then CHART_LINE_MISMATCH: ...; point i's y off Y(series[key][years[i]]) by > 0.5 px; point i's x off x0 + (x_last − x0)·(years[i] − years[0])/(years_last − years[0]) by > 0.5 px (x0 and x_last are the x of the first and last points). Then CHART_POINT_MISMATCH: obs missing; unknown fact or a non-finite value; obs.cy off Y(value) by > 0.5 px; obs.year not in years; obs.cx off the x of that year by > 0.5 px.
+
+CASES (data facts F1 = {value:12, unit:"MW", type:"capacity"} with NO geography, period, source, transformation or limitation, unless said otherwise):
+K20. fact piece {id:"F1", cls:"capacity", text:"12", unit_shown:false, after:" MW installed"}   X: FACT_FIELD   Y: UNIT_MISMATCH
+K21. same as K20   X: UNIT_MISMATCH   Y: FACT_FIELD
+K22. after:" kg"   X: FACT_FIELD   Y: UNIT_MISMATCH
+K23. after:" MW, total capacity"   X: ok   Y: FACT_FIELD
+K24. after:" total capacity"   X: FACT_FIELD   Y: ok
+K25. F1 = {value:12, unit:"tonnes", type:"mass"}, cls "mass", after:" tonnes of material"   X: ok   Y: FACT_FIELD
+K26. after:", MW"   X: FACT_FIELD   Y: ok
+K27. after:" (MW)"   X: UNIT_MISMATCH   Y: FACT_FIELD
+K28. F1 = {value:12, unit:"% of capacity", type:"percentage"}, cls "percentage", after:"%value"   X: FACT_FIELD   Y: ok
+K29. F1 = {value:12, unit:"%", type:"percentage"}, cls "percentage", after:" percent"   X: UNIT_MISMATCH   Y: FACT_FIELD
+K30. after:" total"   X: FACT_FIELD   Y: ok
+K07. years [2020,2022], series {2020:0, 2022:200}; ticks 0/100/200 at gridY 200/150/100 (label y = gridY+4); points [[10,200],[20,100]]; obs {fact:"X" (no such fact), year:2020, cx:10, cy:200}   X: CHART_POINT_MISMATCH   Y: CHART_LINE_MISMATCH
+K12. same series and ticks 0/200 at gridY 200/100; points [[10,200],[21,100]]; obs {fact:"X" (no such fact), year 2020, cx 10, cy 200}   X: CHART_LINE_MISMATCH   Y: CHART_POINT_MISMATCH

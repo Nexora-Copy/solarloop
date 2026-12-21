@@ -1,0 +1,54 @@
+{
+ "answers": [
+  {
+   "id": "C01",
+   "outcome": "Not suitable for the proposed reuse",
+   "reason": "Broken glass makes the panels unsuitable for reuse despite satisfactory electrical and EL results."
+  },
+  {
+   "id": "C02",
+   "outcome": "Not suitable for the proposed reuse",
+   "reason": "Broken glass, failed insulation, significant cell damage and low measured power indicate multiple serious defects."
+  },
+  {
+   "id": "C03",
+   "outcome": "Not suitable for the proposed reuse",
+   "reason": "Failed insulation and significant cell damage provide sufficient evidence of unsuitability despite the additional measurement and data inconsistencies."
+  },
+  {
+   "id": "C04",
+   "outcome": "Insufficient evidence",
+   "reason": "The broken-glass inspection was not performed, leaving an important safety and condition check unresolved."
+  },
+  {
+   "id": "C05",
+   "outcome": "Insufficient evidence",
+   "reason": "The missing EL assessment leaves the internal cell condition insufficiently documented."
+  },
+  {
+   "id": "C06",
+   "outcome": "Potential reuse assessment",
+   "reason": "All visual and electrical checks are satisfactory, with no significant cell damage and measured power within a plausible range."
+  },
+  {
+   "id": "C07",
+   "outcome": "Potential reuse assessment",
+   "reason": "All checks are satisfactory and the marginally higher-than-105% power reading does not independently establish a defect."
+  },
+  {
+   "id": "C08",
+   "outcome": "Insufficient evidence",
+   "reason": "The commissioning year is in the future relative to 2026, so the panel history and reported age require verification."
+  },
+  {
+   "id": "C09",
+   "outcome": "Insufficient evidence",
+   "reason": "The negative measured power is physically implausible and requires verification before reuse suitability can be assessed."
+  },
+  {
+   "id": "C10",
+   "outcome": "Insufficient evidence",
+   "reason": "Disagreement between sources undermines confidence in the reported results and must be resolved before proceeding."
+  }
+ ]
+}

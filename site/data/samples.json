@@ -1,0 +1,42 @@
+{
+  "about": "SAMPLE batches for the guided walkthrough and the Measure counters (SPEC v1.8 section 9.3). Type: illustrative. Made up to show how the page works; not real batches.",
+  "type": "illustrative",
+  "source": "SAMPLE batch (made up to show how the page works)",
+  "samples": [
+    {
+      "id": "S1",
+      "title": "A small home roof, every specialist test passed",
+      "story": "An installer takes down a home roof after a renovation; a specialist tests the panels and writes a report.",
+      "attested": true,
+      "record": { "panels": 12, "commissioning_year": 2009, "visual": { "broken_glass": "no", "burn_marks": "no", "junction_box_or_cable_damage": "no", "backsheet_cracks_or_delamination": "no" }, "insulation_test": "pass", "el_result": "no_significant_cracks", "iv_power_pct": 86, "sources_disagree": false }
+    },
+    {
+      "id": "S2",
+      "title": "Broken glass after a storm",
+      "story": "Panels come off a roof after storm damage; the installer sees broken glass, and no specialist tests are done.",
+      "attested": false,
+      "record": { "panels": 30, "commissioning_year": 2010, "visual": { "broken_glass": "yes", "burn_marks": "no", "junction_box_or_cable_damage": "no", "backsheet_cracks_or_delamination": "no" }, "insulation_test": "not_done", "el_result": "not_done", "iv_power_pct": null, "sources_disagree": false }
+    },
+    {
+      "id": "S3",
+      "title": "A larger batch with checks still missing",
+      "story": "A farm roof is repowered; the insulation test is done, but the backsheet wasn't checked and there is no EL image or power measurement yet.",
+      "attested": true,
+      "record": { "panels": 64, "commissioning_year": 2011, "visual": { "broken_glass": "no", "burn_marks": "no", "junction_box_or_cable_damage": "no", "backsheet_cracks_or_delamination": "unknown" }, "insulation_test": "pass", "el_result": "not_done", "iv_power_pct": null, "sources_disagree": false }
+    },
+    {
+      "id": "S4",
+      "title": "Exactly 40 panels, measured power too low",
+      "story": "The panels look fine and pass the safety tests, but the measured power is below the performance figure.",
+      "attested": true,
+      "record": { "panels": 40, "commissioning_year": 2012, "visual": { "broken_glass": "no", "burn_marks": "no", "junction_box_or_cable_damage": "no", "backsheet_cracks_or_delamination": "no" }, "insulation_test": "pass", "el_result": "no_significant_cracks", "iv_power_pct": 74, "sources_disagree": false }
+    },
+    {
+      "id": "S5",
+      "title": "Good test results, but no written report",
+      "story": "Someone says the panels passed every test, but there is no qualified specialist's written report.",
+      "attested": false,
+      "record": { "panels": 20, "commissioning_year": 2013, "visual": { "broken_glass": "no", "burn_marks": "no", "junction_box_or_cable_damage": "no", "backsheet_cracks_or_delamination": "no" }, "insulation_test": "pass", "el_result": "no_significant_cracks", "iv_power_pct": 92, "sources_disagree": false }
+    }
+  ]
+}

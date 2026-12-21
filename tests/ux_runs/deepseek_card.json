@@ -1,0 +1,69 @@
+{
+ "answers": [
+  {
+   "id": "C01",
+   "outcome": "Not suitable for the proposed reuse",
+   "rule": "R1",
+   "unclear": ""
+  },
+  {
+   "id": "C02",
+   "outcome": "Not suitable for the proposed reuse",
+   "rule": "R1",
+   "unclear": ""
+  },
+  {
+   "id": "C03",
+   "outcome": "Not suitable for the proposed reuse",
+   "rule": "R2",
+   "unclear": ""
+  },
+  {
+   "id": "C04",
+   "outcome": "Insufficient evidence",
+   "rule": "R6",
+   "unclear": "R6 says a visual check left as 'not checked', while the record uses 'unknown'; the legend maps unknown to not checked, so I treated it as not checked."
+  },
+  {
+   "id": "C05",
+   "outcome": "Insufficient evidence",
+   "rule": "R6",
+   "unclear": ""
+  },
+  {
+   "id": "C06",
+   "outcome": "Potential reuse assessment",
+   "rule": "R7",
+   "unclear": ""
+  },
+  {
+   "id": "C07",
+   "outcome": "Insufficient evidence",
+   "rule": "R3",
+   "unclear": ""
+  },
+  {
+   "id": "C08",
+   "outcome": "Insufficient evidence",
+   "rule": "R3",
+   "unclear": ""
+  },
+  {
+   "id": "C09",
+   "outcome": "Insufficient evidence",
+   "rule": "R3",
+   "unclear": ""
+  },
+  {
+   "id": "C10",
+   "outcome": "Insufficient evidence",
+   "rule": "R3",
+   "unclear": ""
+  }
+ ],
+ "card_problems": [
+  "R1 mentions 'hot spots', but the legend and records provide no hot-spot field, so it is unclear whether hot spots are meant to be captured by burn_marks or by some missing check.",
+  "R6 refers to a visual check left as 'not checked', while the records use 'unknown'; the legend explains the mapping, but the rule wording itself does not.",
+  "The specialist-report fallback sentence is ambiguous: it is not fully clear what 'counts' means for each failure type, and 'from zero up to just below 80%' leaves the treatment of exactly zero and exactly 80% to interpretation."
+ ]
+}

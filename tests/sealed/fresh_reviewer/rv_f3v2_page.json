@@ -1,0 +1,25 @@
+{
+ "what": "Planted errors for the F3 v2 page check (fresh reviewer, finding 11), written BEFORE the fixes: each is planted alone in the live test page, must raise exactly this code on a piece of the planted element, and is undone afterwards. The page check fails if any is missing, caught with another code only, or if fewer than min_pieces pieces were read.",
+ "min_pieces": 150,
+ "planted": [
+  {"name": "a registry number shown wrong", "code": "SHOWN_MISMATCH"},
+  {"name": "\"1,0\" in plain text", "code": "UNTYPED"},
+  {"name": "\"1,0\" inside rule text", "code": "AMBIGUOUS_FORMAT"},
+  {"name": "a calculated number without a source", "code": "CALC_NO_SOURCE"},
+  {"name": "a sample number changed", "code": "SAMPLE_MISMATCH"},
+  {"name": "an invented citation", "code": "CITE_UNKNOWN"},
+  {"name": "a number in a tooltip", "code": "UNTYPED_ATTR"},
+  {"name": "a model tonnage text changed (≈5,910 → ≈5,920)", "code": "SHOWN_MISMATCH"},
+  {"name": "a registry number with fewer decimals (1.21 → 1.2)", "code": "SHOWN_DECIMALS"},
+  {"name": "a Measure count changed (text and data-value)", "code": "CALC_SOURCE_MISMATCH"},
+  {"name": "a route step's panel number changed to another number from data-nums", "code": "RULE_TEXT_MISMATCH"},
+  {"name": "a y-axis tick multiplied by 10", "code": "AXIS_BAD"},
+  {"name": "an observed fact re-tagged calculated", "code": "FACT_CLASS"},
+  {"name": "a second type class added to a fact", "code": "FACT_CLASS"},
+  {"name": "a data-axis span placed outside the chart", "code": "AXIS_BAD"},
+  {"name": "a user-reference citation placed outside Measure", "code": "CITE_UNKNOWN"},
+  {"name": "a typed number nested inside another typed element", "code": "NESTED_TYPED"},
+  {"name": "Arabic-Indic digits in plain text", "code": "UNTYPED"},
+  {"name": "a number in an element hidden by the hidden attribute but made visible by CSS", "code": "UNTYPED"}
+ ]
+}

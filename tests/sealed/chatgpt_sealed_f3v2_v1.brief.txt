@@ -1,0 +1,65 @@
+You are writing the ANSWER KEY for a test suite, before any code exists. A high-school student in Belgium is building a small web app; the spec below describes a pure JavaScript number checker. Another AI will write the code later and must not influence you. Write test cases ONLY from the spec. Where the spec is unclear, pick the reading you think is right AND list it under "ambiguities".
+
+Output ONE JSON code block, nothing else, in this exact shape (plain JSON, no comments, no NaN/Infinity):
+{
+ "parseNumbers": [ {"id":"P01","text":"...","expect":{"numbers":[...],"dates":[...],"errors":[{"code":"AMBIGUOUS_FORMAT","token":"..."}]}} ],
+ "checkShown":   [ {"id":"S01","shown":{"text":"...","value":1,"digits":2,"approxStep":10,"unit":"t"},"expect":null} ],
+ "checkPieces":  [ {"id":"C01","data":{"facts":{...},"samples":[{"id":"S1","record":{...}}],"results":{...},"citeTexts":[...]},"pieces":[...],"expect":{"ok":true,"failures":[{"code":"...","i":0}]}} ],
+ "ambiguities":  [ {"id":"A01","where":"12.x","question":"...","chosen":"..."} ]
+}
+(In "shown", leave out keys that are undefined. "expect" for checkShown is null or an error code string.)
+
+Write at least 30 parseNumbers cases, 20 checkShown cases and 22 checkPieces cases. Cover every rule and every error code, the edges (e.g. "1,0", "1,00", "1.00", "1,305", "1.305", "1.305,5", "5.2.5.6", minus vs hyphen vs en dash, dates, "R7", "CO2", trailing punctuation), and tricky cases a careless implementation would get wrong. Each checkPieces case carries its own small data. Make the expected answers exactly what the spec says, even where you would design it differently.
+
+THE SPEC:
+
+## 12. F3 v2: the app's number check, permanent (v1.13)
+**Why:** F3 v1 had known gaps: it did not compare a shown number with its registry value, did not check calculated values, skipped citation text, read "1,0" as the two numbers 1 and 0, and ran only by hand in a browser. This section replaces §7's checking rules; §7's registry rules stay.
+
+**Shape.** A pure module `site/f3.js` (no DOM) exports three functions. A thin browser part reads the rendered page into "pieces" and calls `checkPieces`. The sealed tests call the pure functions directly in Node.
+
+### 12.1 `parseNumbers(text)` → `{ numbers, dates, errors }`
+The page is English (en-GB): comma = thousands separator, dot = decimal point. Rules, applied in this order:
+1. **Rule names are not numbers:** the whole words `R1` … `R7` are removed first.
+2. **Dates:** a token `YYYY-MM-DD` (4 digits, hyphen, 2 digits, hyphen, 2 digits, not touching other digits) goes to `dates` as a string and is not a number.
+3. **Number tokens:** a token is a maximal run that starts and ends with a digit and contains only digits, `,` and `.`. A comma or dot that is not followed by a digit is punctuation, not part of the token ("1, 2" = 1 and 2; "1305." = 1305; "1,305," = 1305).
+4. **Valid forms only** (all others go to `errors` as `{code: "AMBIGUOUS_FORMAT", token}` and are NOT added to `numbers`):
+   - plain digits: `1305`, `0`, `007` (= 7);
+   - grouped: a first group of 1 to 3 digits, then one or more groups of `,` + exactly 3 digits: `1,305`, `1,137,152`;
+   - either of those + `.` + one or more digits: `1.5`, `1.00`, `1,305.5`.
+   - So these are errors: `1,0`, `1,00`, `12,34`, `1,0000`, `1305,000` (first group over 3 digits), `1.305,5` (comma after the dot), `5.2.5.6` (more than one dot), `1,305,00`.
+5. **Sign:** `-` (U+002D) or `−` (U+2212) directly before a token is a minus sign only if the character before it is not a digit or a letter (start of text, space, `(`, etc.). Otherwise it is a hyphen/range dash and the token is positive. `–` (en dash) is never a minus.
+6. Digits glued to letters still count (`CO2` → 2): a number hidden in a word is still a number.
+7. Each valid token becomes `Number(token without commas)`, with its sign. Order = order of appearance.
+
+### 12.2 `checkShown(shown)` → `null` (fine) or an error code
+`shown = { text, value, digits, approxStep, unit }` describes one number shown on the page:
+- `text`: the visible text of the element (e.g. `"1,305 t"`, `"≈1,010 t"`, `"1.00"`, `"0.8×"`).
+- `value`: the true value (registry value, or the calculated value). `digits`: the declared number of decimals (integer ≥ 0) or `undefined`. `approxStep`: a positive number (e.g. 10 or 1) or `undefined`. `unit`: a string or `undefined`.
+Checks, first failure wins:
+1. `text` (after an optional leading `≈`) must contain exactly one number by §12.1 with no errors, else `SHOWN_FORMAT`.
+2. If `text` starts with `≈`: `approxStep` must be given, else `APPROX_UNDECLARED`; the shown number must equal `Math.round(value / approxStep) * approxStep` exactly, else `SHOWN_MISMATCH`.
+3. If not approximate: let `d` = decimals written in the shown number (`"1.00"` → 2, `"1,305"` → 0). The allowed precision is `digits` if declared, else the decimals of `value` written in plain JS (`String(1.21)` → 2, `String(1)` → 0, `String(1.0)` → 0). If `d` > allowed → `SHOWN_PRECISION` (the page claims more precision than the registry declares: this settles the "1.00 vs 1.0" question for the app: **precision is declared in the registry, never guessed from how a number was typed**). Then the shown number must equal `value` rounded to `d` decimals (|shown − value| ≤ 0.5 × 10^−d + 1e−9), else `SHOWN_MISMATCH`.
+4. If `unit` is given: the text after the number must be exactly `" " + unit` or `unit` (no space, for `%` and `×`), else `UNIT_MISMATCH`. If `unit` is undefined, any text after the number is allowed only if it contains no digit (else `SHOWN_FORMAT`).
+
+### 12.3 `checkPieces(pieces, data)` → `{ ok, failures }`
+`failures` is a list of `{ code, i }` (`i` = index of the piece), in piece order; within one piece, in the order of the checks below. `ok` = no failures.
+`data = { facts, samples, results, citeTexts }`: `facts` = facts.json's `facts` object; `samples` = samples.json's list; `results` = results.json; `citeTexts` = the list of reviewed source strings (built from code constants and the registry; see 12.5).
+Each piece is `{ kind, text, ... }`; kinds:
+- **`plain`**: visible text outside every typed element. Any number or any `AMBIGUOUS_FORMAT` error → `UNTYPED`. (Dates too → `UNTYPED`.)
+- **`fact`** `{ id, cls, text, unit_shown }`: a registry number. Unknown id → `FACT_UNKNOWN`. Any of the 8 required fields missing or `""` (`value, unit, type, geography, period, source, transformation, limitation`) → `FACT_FIELD`. Type not in {observed, calculated, assumed, illustrative} → `FACT_TYPE`. `cls` (the element's type class) ≠ the fact's type → `FACT_CLASS`. Then `checkShown({text, value: fact.value, digits: fact.digits, unit: unit_shown ? fact.unit : undefined})`; its code is the failure.
+- **`calc`** `{ key, cls, text, value, from, approxStep, unit }`: a calculated or observed-from-data number. `cls` not in {calculated, observed} → `CALC_CLASS`. `value` not a finite number → `CALC_NO_VALUE`. `from` missing → `CALC_NO_SOURCE`. `from` forms: `"res:/a/b/c"` (a JSON pointer into `results`; `~1` = `/`, `~0` = `~`) → the value there; `"ratio:res:/p|fact:id"` → (value at pointer) / (fact value); `"count"` → counted in the browser (checked by the sealed outcome tests, not here); anything else, or a pointer that does not resolve to a finite number → `CALC_SOURCE_BAD`. If the source value differs from `value` (relative difference > 1e−9) → `CALC_SOURCE_MISMATCH`. Then `checkShown({text, value, digits: undefined, approxStep, unit})` — for a calc, allowed precision when not approximate is: the shown decimals must be ≤ `digits` given on the piece if any, else any precision is allowed but the shown number must still equal the value rounded to its shown decimals.
+- **`sample`** `{ id, cls, text }`: `id` = `"S3.panels"` form. `cls` ≠ `illustrative` → `SAMPLE_TYPE`. Unknown sample or field → `SAMPLE_UNKNOWN`. `text` (trimmed) ≠ `String(record[field])` → `SAMPLE_MISMATCH`.
+- **`sample_box`** `{ type }`: a box holding a sample; `type` ≠ `illustrative` → `SAMPLE_TYPE`.
+- **`rule`** `{ text, nums }`: triage/route output. `nums` missing or not an array → `RULE_NO_LIST`. Any `AMBIGUOUS_FORMAT` → `AMBIGUOUS_FORMAT`. Any number not in `nums` → `RULE_NUMBER`. (One failure per code per piece.)
+- **`axis`** `{ axis, text }`: `axis` = `"x"`: the text must be one integer year 1980–2050 → else `AXIS_BAD`. `"y"`: one number ≥ 0 by §12.1 with no errors → else `AXIS_BAD`. `"label"`: exactly one 4-digit year 1980–2050 and nothing else, or exactly one date equal to `results.input.snapshot_date` or to the first 10 characters of `results.input.dataset_modified` → else `AXIS_BAD`.
+- **`cite`** `{ key, text }`: `key` = `"user-reference"` → no check (a person's own reference, shown in quotes). Otherwise: remove one leading label `"Source: "`, `"Sources: "` or `"Data: "`; split the rest on `" · "`; every part must be exactly one of `citeTexts`, else `CITE_UNKNOWN`.
+- **`attr`** `{ name, text, owner }`: a `title`, `aria-label`, `placeholder` or `alt` attribute. `owner` = `"fact:<id>"` → the text must equal exactly `` `${type} · ${geography}, ${period} · ${source} · ${limitation}` `` of that fact, else `ATTR_MISMATCH`. Otherwise, every number in it must be a year 1980–2050 and every date must be allowed as in `axis`/`label`; anything else (incl. `AMBIGUOUS_FORMAT`) → `UNTYPED_ATTR`.
+- Unknown `kind` → `PIECE_UNKNOWN`.
+
+### 12.4 Running it (check.sh, headless)
+`check.sh` builds the single file, then runs Chrome headless (the installed browser, no download) on a copy with the extractor + `f3.js` added; the copy writes its result into the page; `check.sh` reads it. Any failure, or no result → CHECK FAILED. **Self-test (the checker is not dead):** the same run also checks planted copies of the page, each with one mutation (a fact shown wrong, "1,0" in plain text, a calc span without a source, a changed sample number, an unknown citation, a number in a title); every one must produce at least one failure, else CHECK FAILED.
+
+### 12.5 What `citeTexts` holds
+The exact strings people may see as a source: every `SRC_*` string and source list item in `triage.js`, every fact's `` `${source}. ${limitation}` ``, `"IRENA and IEA-PVPS 2016"`, and the credits line with the dataset date from `results.json`. A source string is reviewed where it is written (in code or the registry), never invented inside the checker.
+
